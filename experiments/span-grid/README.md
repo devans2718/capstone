@@ -827,6 +827,15 @@ in both data (AudioSet) and objective. If HuBERT and WavLM land near
 wav2vec2-base, WavJEPA is the outlier among these encoders. If they spread
 out, C7's gap belongs to checkpoints, not to JEPA against the rest.
 
+*Correction, 2026-11-28, after scoring; nothing in the design changes.*
+WavLM's objective is misdescribed above. For WavLM Base, the checkpoint
+used here, the noise probability is set to 0: its masked speech denoising
+mixes overlapping speech into 20% of utterances, and noise is added only
+for WavLM Base+ and Large (Chen et al. 2022, *WavLM*, IEEE JSTSP 16(6)).
+Its targets are HuBERT Base's own, clusters of the first-iteration
+HuBERT's 6th transformer layer, and it adds a gated relative position
+bias. The checkpoint, extraction and comparisons are unaffected.
+
 Their features were extracted before this entry was written, as the entries
 of 2026-11-21 and 2026-11-23 allow, by `scripts/extract_conv_encoders.py`
 (`e40c225`). No score has been computed.
