@@ -688,8 +688,8 @@ with tab_question:
     )
     words.caption(
         "Synthesized with Kokoro-82M, “Say ___ again.” The American pair was "
-        "made from the same sounds with the tap forced, so it is identical by "
-        "construction: the extreme case. Real speakers differ at most a "
+        "made from the same sounds with the tap forced, so the two are nearly "
+        "identical: the extreme case. Real speakers differ at most a "
         "little, and not reliably."
     )
     words.info(
