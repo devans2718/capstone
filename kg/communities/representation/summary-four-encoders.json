@@ -1,0 +1,2429 @@
+{
+ "exploratory": "not registered; no predictions written before the run; no probe trained, retrained or tuned",
+ "code_commit": "b496d6ddcf2a0024c350dbaf94ab7eececd385b0",
+ "sites": {
+  "n": 10334,
+  "n_d": 2513,
+  "base_share_d": 0.2432,
+  "speakers": 40,
+  "words": 983,
+  "lemmas": 855,
+  "top5_word_share": 0.2863
+ },
+ "setup": {
+  "features": {
+   "wavjepa": "/data/embeddings/spans-b378c303ca90",
+   "wav2vec2": "/data/embeddings/spans-b378c303ca90",
+   "mfcc": "/data/embeddings/spans-b378c303ca90",
+   "hubert": "/data/embeddings/conv-spans-b378c303ca90",
+   "wavlm": "/data/embeddings/conv-spans-b378c303ca90"
+  },
+  "input": "normalized",
+  "span": "r",
+  "layers": {
+   "wavjepa": 3,
+   "wav2vec2": 9,
+   "hubert": 11,
+   "wavlm": 12,
+   "mfcc": 0
+  },
+  "standardize": "z-score per dimension over the grid's sites",
+  "metric": "cosine",
+  "k": 15,
+  "graph": "undirected union of kNN edges, unweighted",
+  "algorithm": "louvain (networkx 3.7)",
+  "resolution": 1.0,
+  "seed": 20261030,
+  "comparison": "adjusted mutual information (sklearn, arithmetic); Cramer's V plain and bias-corrected (Bergsma 2013) for /t/-/d/",
+  "ami_word_resampled": {
+   "targets": [
+    "label",
+    "speaker"
+   ],
+   "unit": "type_key",
+   "resamples": 1000,
+   "seed": 20261202,
+   "partition": "the seeded one, fixed",
+   "use": "scale only; nothing is called by it"
+  },
+  "k_sensitivity": [
+   5,
+   30
+  ],
+  "word_bootstrap": {
+   "unit": "type_key",
+   "resamples": 10000,
+   "seed": 20261030
+  }
+ },
+ "reproduces_10_30": [
+  "mfcc",
+  "wav2vec2",
+  "wavjepa"
+ ],
+ "representations": {
+  "wavjepa": {
+   "layer": 3,
+   "dims": 768,
+   "graph": {
+    "edges": 114917,
+    "max_degree": 86,
+    "median_degree": 20.0
+   },
+   "run": {
+    "seed": 20261030,
+    "n_communities": 12,
+    "modularity": 0.5996
+   },
+   "stability": {
+    "seeds": "1-20",
+    "n_communities": [
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      9
+     ],
+     [
+      12,
+      7
+     ],
+     [
+      13,
+      2
+     ]
+    ],
+    "modularity_min": 0.5938,
+    "modularity_max": 0.608,
+    "ari_vs_seeded_min": 0.408,
+    "ari_vs_seeded_median": 0.471,
+    "ami_range": {
+     "label": [
+      0.0014,
+      0.0029
+     ],
+     "vowel": [
+      0.0239,
+      0.0514
+     ],
+     "following": [
+      0.0217,
+      0.0415
+     ],
+     "pair": [
+      0.0313,
+      0.0573
+     ],
+     "speaker": [
+      0.2091,
+      0.2724
+     ],
+     "word": [
+      0.0352,
+      0.0575
+     ],
+     "lemma": [
+      0.0348,
+      0.0568
+     ],
+     "site_phone": [
+      0.0227,
+      0.0361
+     ]
+    }
+   },
+   "k_sensitivity": {
+    "5": {
+     "n_communities": 16,
+     "modularity": 0.6624,
+     "ari_vs_k15": 0.333,
+     "ami": {
+      "label": 0.0022,
+      "vowel": 0.0389,
+      "following": 0.0397,
+      "pair": 0.0542,
+      "speaker": 0.2563,
+      "word": 0.0522,
+      "lemma": 0.0521,
+      "site_phone": 0.0333,
+      "label_cramers_v": 0.091,
+      "label_cramers_v_corrected": 0.083
+     }
+    },
+    "30": {
+     "n_communities": 11,
+     "modularity": 0.5657,
+     "ari_vs_k15": 0.507,
+     "ami": {
+      "label": 0.003,
+      "vowel": 0.0334,
+      "following": 0.0252,
+      "pair": 0.0406,
+      "speaker": 0.2372,
+      "word": 0.04,
+      "lemma": 0.0395,
+      "site_phone": 0.0272,
+      "label_cramers_v": 0.098,
+      "label_cramers_v_corrected": 0.093
+     }
+    }
+   },
+   "comparison": {
+    "label": 0.0024,
+    "vowel": 0.0362,
+    "following": 0.027,
+    "pair": 0.0427,
+    "speaker": 0.2343,
+    "word": 0.045,
+    "lemma": 0.0448,
+    "site_phone": 0.0277,
+    "label_cramers_v": 0.09,
+    "label_cramers_v_corrected": 0.084
+   },
+   "intervals": {
+    "n_communities": 12,
+    "exclude_base_wilson": 4,
+    "exclude_base_word_resampled": 0,
+    "width_ratio_word_over_wilson_median": 3.26,
+    "sites_in_communities_whose_top5_words_hold_half": 0
+   },
+   "communities": [
+    {
+     "number": 1,
+     "n_sites": 1855,
+     "n_d": 414,
+     "share_d": 0.2232,
+     "n_words": 351,
+     "top5_word_share": 0.262,
+     "wilson_95": [
+      0.2048,
+      0.2427
+     ],
+     "word_resampled_95": [
+      0.1513,
+      0.3229
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 2,
+     "n_sites": 1621,
+     "n_d": 368,
+     "share_d": 0.227,
+     "n_words": 365,
+     "top5_word_share": 0.3362,
+     "wilson_95": [
+      0.2073,
+      0.248
+     ],
+     "word_resampled_95": [
+      0.1521,
+      0.3382
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 3,
+     "n_sites": 1396,
+     "n_d": 311,
+     "share_d": 0.2228,
+     "n_words": 288,
+     "top5_word_share": 0.2822,
+     "wilson_95": [
+      0.2017,
+      0.2454
+     ],
+     "word_resampled_95": [
+      0.1531,
+      0.3229
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 4,
+     "n_sites": 1205,
+     "n_d": 275,
+     "share_d": 0.2282,
+     "n_words": 195,
+     "top5_word_share": 0.3452,
+     "wilson_95": [
+      0.2054,
+      0.2528
+     ],
+     "word_resampled_95": [
+      0.1295,
+      0.3741
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 5,
+     "n_sites": 769,
+     "n_d": 250,
+     "share_d": 0.3251,
+     "n_words": 267,
+     "top5_word_share": 0.2965,
+     "wilson_95": [
+      0.2929,
+      0.359
+     ],
+     "word_resampled_95": [
+      0.2284,
+      0.4551
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 6,
+     "n_sites": 761,
+     "n_d": 143,
+     "share_d": 0.1879,
+     "n_words": 149,
+     "top5_word_share": 0.3903,
+     "wilson_95": [
+      0.1617,
+      0.2172
+     ],
+     "word_resampled_95": [
+      0.1088,
+      0.316
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 7,
+     "n_sites": 757,
+     "n_d": 247,
+     "share_d": 0.3263,
+     "n_words": 249,
+     "top5_word_share": 0.2338,
+     "wilson_95": [
+      0.2938,
+      0.3605
+     ],
+     "word_resampled_95": [
+      0.2348,
+      0.441
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 8,
+     "n_sites": 607,
+     "n_d": 166,
+     "share_d": 0.2735,
+     "n_words": 202,
+     "top5_word_share": 0.3344,
+     "wilson_95": [
+      0.2395,
+      0.3103
+     ],
+     "word_resampled_95": [
+      0.1841,
+      0.4025
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 9,
+     "n_sites": 555,
+     "n_d": 131,
+     "share_d": 0.236,
+     "n_words": 169,
+     "top5_word_share": 0.2811,
+     "wilson_95": [
+      0.2026,
+      0.2731
+     ],
+     "word_resampled_95": [
+      0.1569,
+      0.3472
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 10,
+     "n_sites": 317,
+     "n_d": 82,
+     "share_d": 0.2587,
+     "n_words": 107,
+     "top5_word_share": 0.3407,
+     "wilson_95": [
+      0.2136,
+      0.3096
+     ],
+     "word_resampled_95": [
+      0.1591,
+      0.4054
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 11,
+     "n_sites": 277,
+     "n_d": 71,
+     "share_d": 0.2563,
+     "n_words": 109,
+     "top5_word_share": 0.3141,
+     "wilson_95": [
+      0.2085,
+      0.3108
+     ],
+     "word_resampled_95": [
+      0.1484,
+      0.4018
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 12,
+     "n_sites": 214,
+     "n_d": 55,
+     "share_d": 0.257,
+     "n_words": 74,
+     "top5_word_share": 0.3598,
+     "wilson_95": [
+      0.2031,
+      0.3195
+     ],
+     "word_resampled_95": [
+      0.1504,
+      0.4152
+     ],
+     "resamples_without_tokens": 0
+    }
+   ],
+   "ami_word_resampled_95": {
+    "label": [
+     0.0013,
+     0.0069
+    ],
+    "speaker": [
+     0.2292,
+     0.2516
+    ]
+   }
+  },
+  "wav2vec2": {
+   "layer": 9,
+   "dims": 768,
+   "graph": {
+    "edges": 121984,
+    "max_degree": 115,
+    "median_degree": 20.0
+   },
+   "run": {
+    "seed": 20261030,
+    "n_communities": 14,
+    "modularity": 0.6985
+   },
+   "stability": {
+    "seeds": "1-20",
+    "n_communities": [
+     [
+      13,
+      5
+     ],
+     [
+      14,
+      8
+     ],
+     [
+      15,
+      6
+     ],
+     [
+      16,
+      1
+     ]
+    ],
+    "modularity_min": 0.6967,
+    "modularity_max": 0.7093,
+    "ari_vs_seeded_min": 0.526,
+    "ari_vs_seeded_median": 0.563,
+    "ami_range": {
+     "label": [
+      0.0067,
+      0.0118
+     ],
+     "vowel": [
+      0.0686,
+      0.1054
+     ],
+     "following": [
+      0.0503,
+      0.0695
+     ],
+     "pair": [
+      0.0823,
+      0.1068
+     ],
+     "speaker": [
+      0.0264,
+      0.0332
+     ],
+     "word": [
+      0.0842,
+      0.1188
+     ],
+     "lemma": [
+      0.0834,
+      0.1172
+     ],
+     "site_phone": [
+      0.0527,
+      0.0722
+     ]
+    }
+   },
+   "k_sensitivity": {
+    "5": {
+     "n_communities": 19,
+     "modularity": 0.7454,
+     "ari_vs_k15": 0.501,
+     "ami": {
+      "label": 0.0142,
+      "vowel": 0.0959,
+      "following": 0.0683,
+      "pair": 0.107,
+      "speaker": 0.031,
+      "word": 0.119,
+      "lemma": 0.1181,
+      "site_phone": 0.0733,
+      "label_cramers_v": 0.223,
+      "label_cramers_v_corrected": 0.219
+     }
+    },
+    "30": {
+     "n_communities": 12,
+     "modularity": 0.6765,
+     "ari_vs_k15": 0.531,
+     "ami": {
+      "label": 0.0063,
+      "vowel": 0.0913,
+      "following": 0.0534,
+      "pair": 0.0931,
+      "speaker": 0.0297,
+      "word": 0.1041,
+      "lemma": 0.1027,
+      "site_phone": 0.0623,
+      "label_cramers_v": 0.14,
+      "label_cramers_v_corrected": 0.136
+     }
+    }
+   },
+   "comparison": {
+    "label": 0.0071,
+    "vowel": 0.08,
+    "following": 0.054,
+    "pair": 0.0889,
+    "speaker": 0.0302,
+    "word": 0.0955,
+    "lemma": 0.0953,
+    "site_phone": 0.0601,
+    "label_cramers_v": 0.152,
+    "label_cramers_v_corrected": 0.147
+   },
+   "intervals": {
+    "n_communities": 14,
+    "exclude_base_wilson": 10,
+    "exclude_base_word_resampled": 2,
+    "width_ratio_word_over_wilson_median": 3.34,
+    "sites_in_communities_whose_top5_words_hold_half": 627
+   },
+   "communities": [
+    {
+     "number": 1,
+     "n_sites": 1611,
+     "n_d": 270,
+     "share_d": 0.1676,
+     "n_words": 211,
+     "top5_word_share": 0.3849,
+     "wilson_95": [
+      0.1502,
+      0.1866
+     ],
+     "word_resampled_95": [
+      0.0878,
+      0.3057
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 2,
+     "n_sites": 1354,
+     "n_d": 294,
+     "share_d": 0.2171,
+     "n_words": 185,
+     "top5_word_share": 0.483,
+     "wilson_95": [
+      0.196,
+      0.2399
+     ],
+     "word_resampled_95": [
+      0.1124,
+      0.3994
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 3,
+     "n_sites": 1290,
+     "n_d": 308,
+     "share_d": 0.2388,
+     "n_words": 318,
+     "top5_word_share": 0.2636,
+     "wilson_95": [
+      0.2163,
+      0.2628
+     ],
+     "word_resampled_95": [
+      0.1648,
+      0.3405
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 4,
+     "n_sites": 977,
+     "n_d": 261,
+     "share_d": 0.2671,
+     "n_words": 271,
+     "top5_word_share": 0.2825,
+     "wilson_95": [
+      0.2404,
+      0.2958
+     ],
+     "word_resampled_95": [
+      0.1816,
+      0.3844
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 5,
+     "n_sites": 941,
+     "n_d": 341,
+     "share_d": 0.3624,
+     "n_words": 298,
+     "top5_word_share": 0.2062,
+     "wilson_95": [
+      0.3323,
+      0.3936
+     ],
+     "word_resampled_95": [
+      0.2707,
+      0.4695
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 6,
+     "n_sites": 662,
+     "n_d": 184,
+     "share_d": 0.2779,
+     "n_words": 231,
+     "top5_word_share": 0.2523,
+     "wilson_95": [
+      0.2452,
+      0.3133
+     ],
+     "word_resampled_95": [
+      0.1964,
+      0.3839
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 7,
+     "n_sites": 559,
+     "n_d": 140,
+     "share_d": 0.2504,
+     "n_words": 177,
+     "top5_word_share": 0.3005,
+     "wilson_95": [
+      0.2163,
+      0.288
+     ],
+     "word_resampled_95": [
+      0.1637,
+      0.3687
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 8,
+     "n_sites": 545,
+     "n_d": 188,
+     "share_d": 0.345,
+     "n_words": 161,
+     "top5_word_share": 0.2826,
+     "wilson_95": [
+      0.3063,
+      0.3858
+     ],
+     "word_resampled_95": [
+      0.2235,
+      0.4973
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 9,
+     "n_sites": 502,
+     "n_d": 116,
+     "share_d": 0.2311,
+     "n_words": 156,
+     "top5_word_share": 0.508,
+     "wilson_95": [
+      0.1963,
+      0.2699
+     ],
+     "word_resampled_95": [
+      0.114,
+      0.4688
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 10,
+     "n_sites": 471,
+     "n_d": 165,
+     "share_d": 0.3503,
+     "n_words": 184,
+     "top5_word_share": 0.2718,
+     "wilson_95": [
+      0.3086,
+      0.3945
+     ],
+     "word_resampled_95": [
+      0.2509,
+      0.4799
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 11,
+     "n_sites": 469,
+     "n_d": 83,
+     "share_d": 0.177,
+     "n_words": 119,
+     "top5_word_share": 0.3838,
+     "wilson_95": [
+      0.1451,
+      0.2141
+     ],
+     "word_resampled_95": [
+      0.1059,
+      0.2937
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 12,
+     "n_sites": 427,
+     "n_d": 69,
+     "share_d": 0.1616,
+     "n_words": 106,
+     "top5_word_share": 0.3607,
+     "wilson_95": [
+      0.1297,
+      0.1995
+     ],
+     "word_resampled_95": [
+      0.0927,
+      0.2708
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 13,
+     "n_sites": 401,
+     "n_d": 79,
+     "share_d": 0.197,
+     "n_words": 128,
+     "top5_word_share": 0.3791,
+     "wilson_95": [
+      0.161,
+      0.2387
+     ],
+     "word_resampled_95": [
+      0.1253,
+      0.3179
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 14,
+     "n_sites": 125,
+     "n_d": 15,
+     "share_d": 0.12,
+     "n_words": 24,
+     "top5_word_share": 0.8,
+     "wilson_95": [
+      0.0741,
+      0.1886
+     ],
+     "word_resampled_95": [
+      0.009,
+      0.5435
+     ],
+     "resamples_without_tokens": 0
+    }
+   ],
+   "ami_word_resampled_95": {
+    "label": [
+     0.0044,
+     0.0178
+    ],
+    "speaker": [
+     0.0348,
+     0.0446
+    ]
+   }
+  },
+  "hubert": {
+   "layer": 11,
+   "dims": 768,
+   "graph": {
+    "edges": 113853,
+    "max_degree": 88,
+    "median_degree": 20.0
+   },
+   "run": {
+    "seed": 20261030,
+    "n_communities": 15,
+    "modularity": 0.6533
+   },
+   "stability": {
+    "seeds": "1-20",
+    "n_communities": [
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      7
+     ],
+     [
+      14,
+      7
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      16,
+      1
+     ]
+    ],
+    "modularity_min": 0.6442,
+    "modularity_max": 0.6534,
+    "ari_vs_seeded_min": 0.504,
+    "ari_vs_seeded_median": 0.57,
+    "ami_range": {
+     "label": [
+      0.0121,
+      0.0204
+     ],
+     "vowel": [
+      0.1573,
+      0.1915
+     ],
+     "following": [
+      0.1004,
+      0.126
+     ],
+     "pair": [
+      0.1723,
+      0.2021
+     ],
+     "speaker": [
+      0.0351,
+      0.0421
+     ],
+     "word": [
+      0.1667,
+      0.1984
+     ],
+     "lemma": [
+      0.1661,
+      0.1977
+     ],
+     "site_phone": [
+      0.1195,
+      0.145
+     ]
+    }
+   },
+   "k_sensitivity": {
+    "5": {
+     "n_communities": 17,
+     "modularity": 0.7035,
+     "ari_vs_k15": 0.481,
+     "ami": {
+      "label": 0.0161,
+      "vowel": 0.1706,
+      "following": 0.1345,
+      "pair": 0.1999,
+      "speaker": 0.0366,
+      "word": 0.1901,
+      "lemma": 0.1895,
+      "site_phone": 0.1415,
+      "label_cramers_v": 0.236,
+      "label_cramers_v_corrected": 0.233
+     }
+    },
+    "30": {
+     "n_communities": 11,
+     "modularity": 0.6149,
+     "ari_vs_k15": 0.541,
+     "ami": {
+      "label": 0.0112,
+      "vowel": 0.1729,
+      "following": 0.0958,
+      "pair": 0.1752,
+      "speaker": 0.0361,
+      "word": 0.1741,
+      "lemma": 0.1744,
+      "site_phone": 0.1146,
+      "label_cramers_v": 0.183,
+      "label_cramers_v_corrected": 0.181
+     }
+    }
+   },
+   "comparison": {
+    "label": 0.0211,
+    "vowel": 0.1921,
+    "following": 0.1252,
+    "pair": 0.2039,
+    "speaker": 0.0403,
+    "word": 0.1927,
+    "lemma": 0.1918,
+    "site_phone": 0.144,
+    "label_cramers_v": 0.271,
+    "label_cramers_v_corrected": 0.268
+   },
+   "intervals": {
+    "n_communities": 15,
+    "exclude_base_wilson": 12,
+    "exclude_base_word_resampled": 3,
+    "width_ratio_word_over_wilson_median": 3.98,
+    "sites_in_communities_whose_top5_words_hold_half": 1643
+   },
+   "communities": [
+    {
+     "number": 1,
+     "n_sites": 1380,
+     "n_d": 229,
+     "share_d": 0.1659,
+     "n_words": 166,
+     "top5_word_share": 0.4667,
+     "wilson_95": [
+      0.1472,
+      0.1865
+     ],
+     "word_resampled_95": [
+      0.072,
+      0.3388
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 2,
+     "n_sites": 1313,
+     "n_d": 264,
+     "share_d": 0.2011,
+     "n_words": 263,
+     "top5_word_share": 0.2955,
+     "wilson_95": [
+      0.1803,
+      0.2236
+     ],
+     "word_resampled_95": [
+      0.1294,
+      0.3081
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 3,
+     "n_sites": 1144,
+     "n_d": 377,
+     "share_d": 0.3295,
+     "n_words": 301,
+     "top5_word_share": 0.3287,
+     "wilson_95": [
+      0.3029,
+      0.3573
+     ],
+     "word_resampled_95": [
+      0.2252,
+      0.4741
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 4,
+     "n_sites": 1099,
+     "n_d": 397,
+     "share_d": 0.3612,
+     "n_words": 292,
+     "top5_word_share": 0.2457,
+     "wilson_95": [
+      0.3334,
+      0.3901
+     ],
+     "word_resampled_95": [
+      0.2477,
+      0.4971
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 5,
+     "n_sites": 1077,
+     "n_d": 247,
+     "share_d": 0.2293,
+     "n_words": 168,
+     "top5_word_share": 0.4791,
+     "wilson_95": [
+      0.2052,
+      0.2554
+     ],
+     "word_resampled_95": [
+      0.1277,
+      0.4065
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 6,
+     "n_sites": 992,
+     "n_d": 201,
+     "share_d": 0.2026,
+     "n_words": 237,
+     "top5_word_share": 0.3821,
+     "wilson_95": [
+      0.1788,
+      0.2288
+     ],
+     "word_resampled_95": [
+      0.1308,
+      0.3248
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 7,
+     "n_sites": 784,
+     "n_d": 143,
+     "share_d": 0.1824,
+     "n_words": 67,
+     "top5_word_share": 0.6773,
+     "wilson_95": [
+      0.1569,
+      0.211
+     ],
+     "word_resampled_95": [
+      0.051,
+      0.4656
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 8,
+     "n_sites": 781,
+     "n_d": 136,
+     "share_d": 0.1741,
+     "n_words": 148,
+     "top5_word_share": 0.4712,
+     "wilson_95": [
+      0.1492,
+      0.2023
+     ],
+     "word_resampled_95": [
+      0.0944,
+      0.325
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 9,
+     "n_sites": 525,
+     "n_d": 79,
+     "share_d": 0.1505,
+     "n_words": 105,
+     "top5_word_share": 0.5181,
+     "wilson_95": [
+      0.1224,
+      0.1836
+     ],
+     "word_resampled_95": [
+      0.0731,
+      0.2933
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 10,
+     "n_sites": 513,
+     "n_d": 95,
+     "share_d": 0.1852,
+     "n_words": 115,
+     "top5_word_share": 0.3548,
+     "wilson_95": [
+      0.154,
+      0.2211
+     ],
+     "word_resampled_95": [
+      0.0997,
+      0.3201
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 11,
+     "n_sites": 282,
+     "n_d": 85,
+     "share_d": 0.3014,
+     "n_words": 111,
+     "top5_word_share": 0.3759,
+     "wilson_95": [
+      0.2508,
+      0.3574
+     ],
+     "word_resampled_95": [
+      0.1834,
+      0.4769
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 12,
+     "n_sites": 157,
+     "n_d": 125,
+     "share_d": 0.7962,
+     "n_words": 32,
+     "top5_word_share": 0.7197,
+     "wilson_95": [
+      0.7264,
+      0.8518
+     ],
+     "word_resampled_95": [
+      0.4286,
+      0.9277
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 13,
+     "n_sites": 111,
+     "n_d": 22,
+     "share_d": 0.1982,
+     "n_words": 29,
+     "top5_word_share": 0.7297,
+     "wilson_95": [
+      0.1347,
+      0.2819
+     ],
+     "word_resampled_95": [
+      0.0714,
+      0.6486
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 14,
+     "n_sites": 110,
+     "n_d": 94,
+     "share_d": 0.8545,
+     "n_words": 42,
+     "top5_word_share": 0.4727,
+     "wilson_95": [
+      0.7767,
+      0.9084
+     ],
+     "word_resampled_95": [
+      0.7037,
+      0.9463
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 15,
+     "n_sites": 66,
+     "n_d": 19,
+     "share_d": 0.2879,
+     "n_words": 27,
+     "top5_word_share": 0.5303,
+     "wilson_95": [
+      0.1927,
+      0.4064
+     ],
+     "word_resampled_95": [
+      0.1233,
+      0.5476
+     ],
+     "resamples_without_tokens": 0
+    }
+   ],
+   "ami_word_resampled_95": {
+    "label": [
+     0.0145,
+     0.0418
+    ],
+    "speaker": [
+     0.0453,
+     0.0569
+    ]
+   }
+  },
+  "wavlm": {
+   "layer": 12,
+   "dims": 768,
+   "graph": {
+    "edges": 121505,
+    "max_degree": 118,
+    "median_degree": 20.0
+   },
+   "run": {
+    "seed": 20261030,
+    "n_communities": 24,
+    "modularity": 0.7648
+   },
+   "stability": {
+    "seeds": "1-20",
+    "n_communities": [
+     [
+      22,
+      3
+     ],
+     [
+      23,
+      8
+     ],
+     [
+      24,
+      6
+     ],
+     [
+      25,
+      3
+     ]
+    ],
+    "modularity_min": 0.7584,
+    "modularity_max": 0.7657,
+    "ari_vs_seeded_min": 0.663,
+    "ari_vs_seeded_median": 0.748,
+    "ami_range": {
+     "label": [
+      0.0231,
+      0.035
+     ],
+     "vowel": [
+      0.2604,
+      0.2799
+     ],
+     "following": [
+      0.0908,
+      0.1048
+     ],
+     "pair": [
+      0.2355,
+      0.2507
+     ],
+     "speaker": [
+      0.0217,
+      0.0257
+     ],
+     "word": [
+      0.2707,
+      0.2839
+     ],
+     "lemma": [
+      0.2746,
+      0.2878
+     ],
+     "site_phone": [
+      0.1553,
+      0.1735
+     ]
+    }
+   },
+   "k_sensitivity": {
+    "5": {
+     "n_communities": 27,
+     "modularity": 0.8003,
+     "ari_vs_k15": 0.572,
+     "ami": {
+      "label": 0.032,
+      "vowel": 0.2679,
+      "following": 0.1102,
+      "pair": 0.2533,
+      "speaker": 0.0261,
+      "word": 0.2825,
+      "lemma": 0.285,
+      "site_phone": 0.1711,
+      "label_cramers_v": 0.345,
+      "label_cramers_v_corrected": 0.341
+     }
+    },
+    "30": {
+     "n_communities": 21,
+     "modularity": 0.7353,
+     "ari_vs_k15": 0.701,
+     "ami": {
+      "label": 0.0295,
+      "vowel": 0.2662,
+      "following": 0.0856,
+      "pair": 0.2329,
+      "speaker": 0.0223,
+      "word": 0.2613,
+      "lemma": 0.2658,
+      "site_phone": 0.1533,
+      "label_cramers_v": 0.309,
+      "label_cramers_v_corrected": 0.306
+     }
+    }
+   },
+   "comparison": {
+    "label": 0.0331,
+    "vowel": 0.2795,
+    "following": 0.0994,
+    "pair": 0.2465,
+    "speaker": 0.0232,
+    "word": 0.2809,
+    "lemma": 0.2855,
+    "site_phone": 0.173,
+    "label_cramers_v": 0.336,
+    "label_cramers_v_corrected": 0.333
+   },
+   "intervals": {
+    "n_communities": 24,
+    "exclude_base_wilson": 16,
+    "exclude_base_word_resampled": 5,
+    "width_ratio_word_over_wilson_median": 4.02,
+    "sites_in_communities_whose_top5_words_hold_half": 2727
+   },
+   "communities": [
+    {
+     "number": 1,
+     "n_sites": 1321,
+     "n_d": 305,
+     "share_d": 0.2309,
+     "n_words": 199,
+     "top5_word_share": 0.4126,
+     "wilson_95": [
+      0.209,
+      0.2544
+     ],
+     "word_resampled_95": [
+      0.1343,
+      0.3885
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 2,
+     "n_sites": 1192,
+     "n_d": 235,
+     "share_d": 0.1971,
+     "n_words": 245,
+     "top5_word_share": 0.3817,
+     "wilson_95": [
+      0.1756,
+      0.2207
+     ],
+     "word_resampled_95": [
+      0.1251,
+      0.3169
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 3,
+     "n_sites": 981,
+     "n_d": 189,
+     "share_d": 0.1927,
+     "n_words": 219,
+     "top5_word_share": 0.3405,
+     "wilson_95": [
+      0.1692,
+      0.2185
+     ],
+     "word_resampled_95": [
+      0.1247,
+      0.2987
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 4,
+     "n_sites": 758,
+     "n_d": 302,
+     "share_d": 0.3984,
+     "n_words": 226,
+     "top5_word_share": 0.2467,
+     "wilson_95": [
+      0.3642,
+      0.4337
+     ],
+     "word_resampled_95": [
+      0.2762,
+      0.5343
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 5,
+     "n_sites": 686,
+     "n_d": 169,
+     "share_d": 0.2464,
+     "n_words": 152,
+     "top5_word_share": 0.3921,
+     "wilson_95": [
+      0.2156,
+      0.28
+     ],
+     "word_resampled_95": [
+      0.143,
+      0.4029
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 6,
+     "n_sites": 683,
+     "n_d": 43,
+     "share_d": 0.063,
+     "n_words": 71,
+     "top5_word_share": 0.6691,
+     "wilson_95": [
+      0.0471,
+      0.0837
+     ],
+     "word_resampled_95": [
+      0.0243,
+      0.1853
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 7,
+     "n_sites": 668,
+     "n_d": 169,
+     "share_d": 0.253,
+     "n_words": 183,
+     "top5_word_share": 0.3234,
+     "wilson_95": [
+      0.2215,
+      0.2873
+     ],
+     "word_resampled_95": [
+      0.1577,
+      0.3891
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 8,
+     "n_sites": 461,
+     "n_d": 127,
+     "share_d": 0.2755,
+     "n_words": 145,
+     "top5_word_share": 0.4816,
+     "wilson_95": [
+      0.2367,
+      0.318
+     ],
+     "word_resampled_95": [
+      0.1524,
+      0.4953
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 9,
+     "n_sites": 445,
+     "n_d": 141,
+     "share_d": 0.3169,
+     "n_words": 42,
+     "top5_word_share": 0.7281,
+     "wilson_95": [
+      0.2754,
+      0.3615
+     ],
+     "word_resampled_95": [
+      0.0804,
+      0.6951
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 10,
+     "n_sites": 405,
+     "n_d": 159,
+     "share_d": 0.3926,
+     "n_words": 103,
+     "top5_word_share": 0.3926,
+     "wilson_95": [
+      0.3463,
+      0.4409
+     ],
+     "word_resampled_95": [
+      0.2231,
+      0.6018
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 11,
+     "n_sites": 361,
+     "n_d": 10,
+     "share_d": 0.0277,
+     "n_words": 20,
+     "top5_word_share": 0.9446,
+     "wilson_95": [
+      0.0151,
+      0.0502
+     ],
+     "word_resampled_95": [
+      0.006,
+      0.4516
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 12,
+     "n_sites": 328,
+     "n_d": 93,
+     "share_d": 0.2835,
+     "n_words": 84,
+     "top5_word_share": 0.4543,
+     "wilson_95": [
+      0.2375,
+      0.3346
+     ],
+     "word_resampled_95": [
+      0.1538,
+      0.4843
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 13,
+     "n_sites": 289,
+     "n_d": 16,
+     "share_d": 0.0554,
+     "n_words": 36,
+     "top5_word_share": 0.8408,
+     "wilson_95": [
+      0.0344,
+      0.088
+     ],
+     "word_resampled_95": [
+      0.0184,
+      0.2703
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 14,
+     "n_sites": 288,
+     "n_d": 55,
+     "share_d": 0.191,
+     "n_words": 69,
+     "top5_word_share": 0.4688,
+     "wilson_95": [
+      0.1498,
+      0.2403
+     ],
+     "word_resampled_95": [
+      0.079,
+      0.3722
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 15,
+     "n_sites": 234,
+     "n_d": 12,
+     "share_d": 0.0513,
+     "n_words": 14,
+     "top5_word_share": 0.9487,
+     "wilson_95": [
+      0.0296,
+      0.0875
+     ],
+     "word_resampled_95": [
+      0.0073,
+      0.6667
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 16,
+     "n_sites": 221,
+     "n_d": 67,
+     "share_d": 0.3032,
+     "n_words": 88,
+     "top5_word_share": 0.362,
+     "wilson_95": [
+      0.2464,
+      0.3667
+     ],
+     "word_resampled_95": [
+      0.1853,
+      0.4728
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 17,
+     "n_sites": 197,
+     "n_d": 127,
+     "share_d": 0.6447,
+     "n_words": 65,
+     "top5_word_share": 0.3756,
+     "wilson_95": [
+      0.5757,
+      0.7082
+     ],
+     "word_resampled_95": [
+      0.4371,
+      0.8364
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 18,
+     "n_sites": 176,
+     "n_d": 116,
+     "share_d": 0.6591,
+     "n_words": 27,
+     "top5_word_share": 0.8352,
+     "wilson_95": [
+      0.5863,
+      0.7251
+     ],
+     "word_resampled_95": [
+      0.0909,
+      0.9234
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 19,
+     "n_sites": 133,
+     "n_d": 0,
+     "share_d": 0.0,
+     "n_words": 7,
+     "top5_word_share": 0.985,
+     "wilson_95": [
+      -0.0,
+      0.0281
+     ],
+     "word_resampled_95": [
+      0.0,
+      0.0
+     ],
+     "resamples_without_tokens": 8
+    },
+    {
+     "number": 20,
+     "n_sites": 128,
+     "n_d": 108,
+     "share_d": 0.8438,
+     "n_words": 18,
+     "top5_word_share": 0.8672,
+     "wilson_95": [
+      0.771,
+      0.8965
+     ],
+     "word_resampled_95": [
+      0.3514,
+      0.9486
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 21,
+     "n_sites": 126,
+     "n_d": 31,
+     "share_d": 0.246,
+     "n_words": 43,
+     "top5_word_share": 0.6667,
+     "wilson_95": [
+      0.1791,
+      0.328
+     ],
+     "word_resampled_95": [
+      0.0994,
+      0.6842
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 22,
+     "n_sites": 101,
+     "n_d": 21,
+     "share_d": 0.2079,
+     "n_words": 45,
+     "top5_word_share": 0.3564,
+     "wilson_95": [
+      0.1402,
+      0.297
+     ],
+     "word_resampled_95": [
+      0.0937,
+      0.3718
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 23,
+     "n_sites": 80,
+     "n_d": 3,
+     "share_d": 0.0375,
+     "n_words": 5,
+     "top5_word_share": 1.0,
+     "wilson_95": [
+      0.0128,
+      0.1045
+     ],
+     "word_resampled_95": [
+      0.0,
+      0.8182
+     ],
+     "resamples_without_tokens": 66
+    },
+    {
+     "number": 24,
+     "n_sites": 72,
+     "n_d": 15,
+     "share_d": 0.2083,
+     "n_words": 24,
+     "top5_word_share": 0.6389,
+     "wilson_95": [
+      0.1305,
+      0.3157
+     ],
+     "word_resampled_95": [
+      0.0859,
+      0.5
+     ],
+     "resamples_without_tokens": 0
+    }
+   ],
+   "ami_word_resampled_95": {
+    "label": [
+     0.0234,
+     0.0614
+    ],
+    "speaker": [
+     0.0316,
+     0.0456
+    ]
+   }
+  },
+  "mfcc": {
+   "layer": 0,
+   "dims": 39,
+   "graph": {
+    "edges": 107939,
+    "max_degree": 63,
+    "median_degree": 19.0
+   },
+   "run": {
+    "seed": 20261030,
+    "n_communities": 10,
+    "modularity": 0.5802
+   },
+   "stability": {
+    "seeds": "1-20",
+    "n_communities": [
+     [
+      9,
+      5
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      11,
+      9
+     ],
+     [
+      12,
+      2
+     ]
+    ],
+    "modularity_min": 0.5653,
+    "modularity_max": 0.5812,
+    "ari_vs_seeded_min": 0.403,
+    "ari_vs_seeded_median": 0.465,
+    "ami_range": {
+     "label": [
+      0.0037,
+      0.0085
+     ],
+     "vowel": [
+      0.1174,
+      0.1386
+     ],
+     "following": [
+      0.0798,
+      0.1278
+     ],
+     "pair": [
+      0.1355,
+      0.1711
+     ],
+     "speaker": [
+      0.1185,
+      0.1436
+     ],
+     "word": [
+      0.1254,
+      0.1475
+     ],
+     "lemma": [
+      0.1223,
+      0.1442
+     ],
+     "site_phone": [
+      0.0775,
+      0.1021
+     ]
+    }
+   },
+   "k_sensitivity": {
+    "5": {
+     "n_communities": 20,
+     "modularity": 0.6433,
+     "ari_vs_k15": 0.294,
+     "ami": {
+      "label": 0.0053,
+      "vowel": 0.1265,
+      "following": 0.0925,
+      "pair": 0.1498,
+      "speaker": 0.1647,
+      "word": 0.1376,
+      "lemma": 0.1351,
+      "site_phone": 0.0888,
+      "label_cramers_v": 0.138,
+      "label_cramers_v_corrected": 0.131
+     }
+    },
+    "30": {
+     "n_communities": 11,
+     "modularity": 0.5412,
+     "ari_vs_k15": 0.48,
+     "ami": {
+      "label": 0.0049,
+      "vowel": 0.1465,
+      "following": 0.112,
+      "pair": 0.1689,
+      "speaker": 0.1297,
+      "word": 0.1475,
+      "lemma": 0.1425,
+      "site_phone": 0.1057,
+      "label_cramers_v": 0.121,
+      "label_cramers_v_corrected": 0.117
+     }
+    }
+   },
+   "comparison": {
+    "label": 0.0072,
+    "vowel": 0.1416,
+    "following": 0.1038,
+    "pair": 0.1595,
+    "speaker": 0.1256,
+    "word": 0.1425,
+    "lemma": 0.1384,
+    "site_phone": 0.0926,
+    "label_cramers_v": 0.141,
+    "label_cramers_v_corrected": 0.138
+   },
+   "intervals": {
+    "n_communities": 10,
+    "exclude_base_wilson": 8,
+    "exclude_base_word_resampled": 1,
+    "width_ratio_word_over_wilson_median": 4.65,
+    "sites_in_communities_whose_top5_words_hold_half": 560
+   },
+   "communities": [
+    {
+     "number": 1,
+     "n_sites": 1693,
+     "n_d": 311,
+     "share_d": 0.1837,
+     "n_words": 206,
+     "top5_word_share": 0.4223,
+     "wilson_95": [
+      0.166,
+      0.2029
+     ],
+     "word_resampled_95": [
+      0.0914,
+      0.3407
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 2,
+     "n_sites": 1589,
+     "n_d": 233,
+     "share_d": 0.1466,
+     "n_words": 203,
+     "top5_word_share": 0.3587,
+     "wilson_95": [
+      0.1301,
+      0.1649
+     ],
+     "word_resampled_95": [
+      0.0896,
+      0.2429
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 3,
+     "n_sites": 1531,
+     "n_d": 480,
+     "share_d": 0.3135,
+     "n_words": 345,
+     "top5_word_share": 0.3089,
+     "wilson_95": [
+      0.2908,
+      0.3372
+     ],
+     "word_resampled_95": [
+      0.2161,
+      0.4449
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 4,
+     "n_sites": 1446,
+     "n_d": 409,
+     "share_d": 0.2828,
+     "n_words": 303,
+     "top5_word_share": 0.2759,
+     "wilson_95": [
+      0.2602,
+      0.3066
+     ],
+     "word_resampled_95": [
+      0.1832,
+      0.417
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 5,
+     "n_sites": 986,
+     "n_d": 241,
+     "share_d": 0.2444,
+     "n_words": 251,
+     "top5_word_share": 0.3702,
+     "wilson_95": [
+      0.2186,
+      0.2722
+     ],
+     "word_resampled_95": [
+      0.1605,
+      0.375
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 6,
+     "n_sites": 928,
+     "n_d": 279,
+     "share_d": 0.3006,
+     "n_words": 214,
+     "top5_word_share": 0.3944,
+     "wilson_95": [
+      0.272,
+      0.3309
+     ],
+     "word_resampled_95": [
+      0.1852,
+      0.473
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 7,
+     "n_sites": 785,
+     "n_d": 209,
+     "share_d": 0.2662,
+     "n_words": 188,
+     "top5_word_share": 0.2917,
+     "wilson_95": [
+      0.2365,
+      0.2982
+     ],
+     "word_resampled_95": [
+      0.1709,
+      0.3953
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 8,
+     "n_sites": 560,
+     "n_d": 110,
+     "share_d": 0.1964,
+     "n_words": 86,
+     "top5_word_share": 0.6661,
+     "wilson_95": [
+      0.1656,
+      0.2314
+     ],
+     "word_resampled_95": [
+      0.0852,
+      0.5035
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 9,
+     "n_sites": 436,
+     "n_d": 124,
+     "share_d": 0.2844,
+     "n_words": 129,
+     "top5_word_share": 0.3761,
+     "wilson_95": [
+      0.2441,
+      0.3285
+     ],
+     "word_resampled_95": [
+      0.1716,
+      0.4527
+     ],
+     "resamples_without_tokens": 0
+    },
+    {
+     "number": 10,
+     "n_sites": 380,
+     "n_d": 117,
+     "share_d": 0.3079,
+     "n_words": 121,
+     "top5_word_share": 0.3605,
+     "wilson_95": [
+      0.2636,
+      0.356
+     ],
+     "word_resampled_95": [
+      0.1934,
+      0.4717
+     ],
+     "resamples_without_tokens": 0
+    }
+   ],
+   "ami_word_resampled_95": {
+    "label": [
+     0.003,
+     0.023
+    ],
+    "speaker": [
+     0.114,
+     0.1522
+    ]
+   }
+  }
+ },
+ "site_phone_reference": {
+  "comparison": {
+   "label": 0.0303,
+   "vowel": 0.4807,
+   "following": 0.4338,
+   "pair": 0.6708,
+   "speaker": 0.0169,
+   "word": 0.307,
+   "lemma": 0.3073,
+   "site_phone": 1.0,
+   "label_cramers_v": 0.299,
+   "label_cramers_v_corrected": 0.296
+  },
+  "intervals": {
+   "n_communities": 20,
+   "exclude_base_wilson": 16,
+   "exclude_base_word_resampled": 5,
+   "width_ratio_word_over_wilson_median": 4.07,
+   "sites_in_communities_whose_top5_words_hold_half": 4707
+  },
+  "communities": [
+   {
+    "number": 1,
+    "n_sites": 1804,
+    "n_d": 555,
+    "share_d": 0.3076,
+    "n_words": 272,
+    "top5_word_share": 0.3304,
+    "wilson_95": [
+     0.2868,
+     0.3293
+    ],
+    "word_resampled_95": [
+     0.192,
+     0.4615
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 2,
+    "n_sites": 1630,
+    "n_d": 98,
+    "share_d": 0.0601,
+    "n_words": 132,
+    "top5_word_share": 0.5755,
+    "wilson_95": [
+     0.0496,
+     0.0727
+    ],
+    "word_resampled_95": [
+     0.0302,
+     0.1343
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 3,
+    "n_sites": 986,
+    "n_d": 254,
+    "share_d": 0.2576,
+    "n_words": 146,
+    "top5_word_share": 0.3682,
+    "wilson_95": [
+     0.2313,
+     0.2858
+    ],
+    "word_resampled_95": [
+     0.1469,
+     0.4258
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 4,
+    "n_sites": 902,
+    "n_d": 217,
+    "share_d": 0.2406,
+    "n_words": 200,
+    "top5_word_share": 0.4279,
+    "wilson_95": [
+     0.2138,
+     0.2695
+    ],
+    "word_resampled_95": [
+     0.1459,
+     0.3952
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 5,
+    "n_sites": 810,
+    "n_d": 163,
+    "share_d": 0.2012,
+    "n_words": 98,
+    "top5_word_share": 0.6062,
+    "wilson_95": [
+     0.1751,
+     0.2302
+    ],
+    "word_resampled_95": [
+     0.0972,
+     0.4395
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 6,
+    "n_sites": 741,
+    "n_d": 253,
+    "share_d": 0.3414,
+    "n_words": 83,
+    "top5_word_share": 0.7099,
+    "wilson_95": [
+     0.3082,
+     0.3763
+    ],
+    "word_resampled_95": [
+     0.0836,
+     0.7406
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 7,
+    "n_sites": 594,
+    "n_d": 171,
+    "share_d": 0.2879,
+    "n_words": 163,
+    "top5_word_share": 0.2912,
+    "wilson_95": [
+     0.2529,
+     0.3256
+    ],
+    "word_resampled_95": [
+     0.1667,
+     0.4324
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 8,
+    "n_sites": 589,
+    "n_d": 73,
+    "share_d": 0.1239,
+    "n_words": 104,
+    "top5_word_share": 0.4737,
+    "wilson_95": [
+     0.0997,
+     0.153
+    ],
+    "word_resampled_95": [
+     0.0724,
+     0.2245
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 9,
+    "n_sites": 541,
+    "n_d": 305,
+    "share_d": 0.5638,
+    "n_words": 85,
+    "top5_word_share": 0.6063,
+    "wilson_95": [
+     0.5217,
+     0.605
+    ],
+    "word_resampled_95": [
+     0.2598,
+     0.835
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 10,
+    "n_sites": 528,
+    "n_d": 54,
+    "share_d": 0.1023,
+    "n_words": 73,
+    "top5_word_share": 0.7519,
+    "wilson_95": [
+     0.0792,
+     0.1311
+    ],
+    "word_resampled_95": [
+     0.0447,
+     0.3333
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 11,
+    "n_sites": 520,
+    "n_d": 176,
+    "share_d": 0.3385,
+    "n_words": 112,
+    "top5_word_share": 0.4654,
+    "wilson_95": [
+     0.2991,
+     0.3802
+    ],
+    "word_resampled_95": [
+     0.1501,
+     0.5955
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 12,
+    "n_sites": 301,
+    "n_d": 45,
+    "share_d": 0.1495,
+    "n_words": 47,
+    "top5_word_share": 0.7309,
+    "wilson_95": [
+     0.1136,
+     0.1942
+    ],
+    "word_resampled_95": [
+     0.0337,
+     0.4697
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 13,
+    "n_sites": 175,
+    "n_d": 56,
+    "share_d": 0.32,
+    "n_words": 58,
+    "top5_word_share": 0.4229,
+    "wilson_95": [
+     0.2554,
+     0.3923
+    ],
+    "word_resampled_95": [
+     0.1778,
+     0.532
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 14,
+    "n_sites": 57,
+    "n_d": 36,
+    "share_d": 0.6316,
+    "n_words": 32,
+    "top5_word_share": 0.4737,
+    "wilson_95": [
+     0.5018,
+     0.7448
+    ],
+    "word_resampled_95": [
+     0.3774,
+     0.8571
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 15,
+    "n_sites": 47,
+    "n_d": 20,
+    "share_d": 0.4255,
+    "n_words": 22,
+    "top5_word_share": 0.5106,
+    "wilson_95": [
+     0.2951,
+     0.5672
+    ],
+    "word_resampled_95": [
+     0.1875,
+     0.7
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 16,
+    "n_sites": 37,
+    "n_d": 19,
+    "share_d": 0.5135,
+    "n_words": 22,
+    "top5_word_share": 0.5405,
+    "wilson_95": [
+     0.3589,
+     0.6655
+    ],
+    "word_resampled_95": [
+     0.2308,
+     0.8108
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 17,
+    "n_sites": 24,
+    "n_d": 9,
+    "share_d": 0.375,
+    "n_words": 15,
+    "top5_word_share": 0.5833,
+    "wilson_95": [
+     0.2116,
+     0.5729
+    ],
+    "word_resampled_95": [
+     0.1429,
+     0.7692
+    ],
+    "resamples_without_tokens": 1
+   },
+   {
+    "number": 18,
+    "n_sites": 18,
+    "n_d": 2,
+    "share_d": 0.1111,
+    "n_words": 10,
+    "top5_word_share": 0.7222,
+    "wilson_95": [
+     0.031,
+     0.328
+    ],
+    "word_resampled_95": [
+     0.0,
+     0.3532
+    ],
+    "resamples_without_tokens": 1
+   },
+   {
+    "number": 19,
+    "n_sites": 15,
+    "n_d": 7,
+    "share_d": 0.4667,
+    "n_words": 12,
+    "top5_word_share": 0.5333,
+    "wilson_95": [
+     0.2481,
+     0.6988
+    ],
+    "word_resampled_95": [
+     0.1765,
+     0.8
+    ],
+    "resamples_without_tokens": 0
+   },
+   {
+    "number": 20,
+    "n_sites": 15,
+    "n_d": 0,
+    "share_d": 0.0,
+    "n_words": 9,
+    "top5_word_share": 0.7333,
+    "wilson_95": [
+     -0.0,
+     0.2039
+    ],
+    "word_resampled_95": [
+     0.0,
+     0.0
+    ],
+    "resamples_without_tokens": 0
+   }
+  ]
+ },
+ "label_ami_of_the_labels_themselves": {
+  "vowel": 0.036,
+  "following": 0.013,
+  "pair": 0.05,
+  "speaker": 0.0017,
+  "word": 0.1845,
+  "lemma": 0.1876
+ },
+ "ari_between_representations": {
+  "wavjepa-wav2vec2": 0.022,
+  "wavjepa-hubert": 0.056,
+  "wavjepa-wavlm": 0.028,
+  "wavjepa-mfcc": 0.085,
+  "wav2vec2-hubert": 0.101,
+  "wav2vec2-wavlm": 0.063,
+  "wav2vec2-mfcc": 0.041,
+  "hubert-wavlm": 0.213,
+  "hubert-mfcc": 0.13,
+  "wavlm-mfcc": 0.097
+ },
+ "seconds": 456
+}
