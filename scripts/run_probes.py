@@ -15,6 +15,10 @@ HOW TO RUN (in .venv-app, after scripts/extract_site_features.py)
     .venv-app/bin/python scripts/run_probes.py span-grid-conv
     .venv-app/bin/python scripts/score_conv_encoders.py    # E1, E2, C6
 
+    data2vec, normalized and raw (exploratory, not registered; 2026-12-02):
+    .venv-app/bin/python scripts/run_probes.py span-grid-data2vec
+    .venv-app/bin/python scripts/score_data2vec.py
+
     The context-only span and the preceding stretch without the flap (span grid
     §8, 2026-11-23; HuBERT and WavLM's, 2026-11-24):
     .venv-app/bin/python scripts/run_probes.py span-grid-context
@@ -104,6 +108,12 @@ MFCC_DURATION_SPANS = ("vr", "vrv")
 CONV_SPANS_DIR = Path("/data/embeddings/conv-spans-b378c303ca90")
 CONV_REPRESENTATIONS = ("hubert", "wavlm", "wav2vec2_raw", "hubert_raw", "wavlm_raw")
 CONV_REVISIONS = {"hubert": "dba3bb0", "wavlm": "efa81aa", "wav2vec2": "0b5b8e8"}
+# data2vec audio base, normalized and raw: exploratory, not registered (the
+# scope-check brief, 2026-12-02), extract_conv_encoders.py --set data2vec.
+# wav2vec2 is in its revisions because its check pass is.
+DATA2VEC_SPANS_DIR = Path("/data/embeddings/data2vec-spans-b378c303ca90")
+DATA2VEC_REPRESENTATIONS = ("data2vec", "data2vec_raw")
+DATA2VEC_REVISIONS = {"data2vec": "1f5a640", "wav2vec2": "0b5b8e8"}
 # The context-only span (ctx) and the preceding stretch without the flap (v)
 # (§8, 2026-11-23): scripts/extract_transfer_context.py, for the grid's three
 # representations. HuBERT, WavLM and the raw variants have theirs in
@@ -578,7 +588,8 @@ def span_grid(n_jobs) -> int:
     return 0
 
 
-def check_conv_features(d: SpanData):
+def check_conv_features(d: SpanData, features=CONV_SPANS_DIR,
+                        reps=CONV_REPRESENTATIONS, revisions=CONV_REVISIONS):
     """The conv-encoder features are a full extraction on the grid's own rows.
 
     Their extraction's wav2vec2 check must have matched the stored span grid on
@@ -588,9 +599,9 @@ def check_conv_features(d: SpanData):
 
     from measure_span_grid import EXPECTED_SHA256
 
-    if (CONV_SPANS_DIR / "site_ids.txt").read_text().split() != list(d.inv.site_id):
-        raise SystemExit(f"{CONV_SPANS_DIR}/site_ids.txt is not in inventory order")
-    m = json.loads((CONV_SPANS_DIR / "extract-manifest.json").read_text())
+    if (features / "site_ids.txt").read_text().split() != list(d.inv.site_id):
+        raise SystemExit(f"{features}/site_ids.txt is not in inventory order")
+    m = json.loads((features / "extract-manifest.json").read_text())
     problems = []
     if m.get("limit"):
         problems.append("a --limit smoke test, not a full extraction")
@@ -598,17 +609,17 @@ def check_conv_features(d: SpanData):
         problems.append("a different inventory from the span grid's")
     if m["exclusion_sha256"] != EXPECTED_SHA256:
         problems.append("an exclusion list other than the registered one (§1)")
-    if m["checkpoint_revisions"] != CONV_REVISIONS:
-        problems.append(f"revisions {m['checkpoint_revisions']}, §8 pins {CONV_REVISIONS}")
+    if m["checkpoint_revisions"] != revisions:
+        problems.append(f"revisions {m['checkpoint_revisions']}, §8 pins {revisions}")
     for span, r in m["check_vs_stored"].items():
         if r["rows_identical"] != r["rows"]:
             problems.append(f"the wav2vec2 check failed on {span}")
     if problems:
-        raise SystemExit(f"{CONV_SPANS_DIR}: " + "; ".join(problems))
+        raise SystemExit(f"{features}: " + "; ".join(problems))
     for span in SPANS:
         scored = d.eligible if span == "r" else d.in_grid
-        for rep in CONV_REPRESENTATIONS:
-            X = np.load(features_path(rep, span, CONV_SPANS_DIR), mmap_mode="r")
+        for rep in reps:
+            X = np.load(features_path(rep, span, features), mmap_mode="r")
             if X.shape[0] != d.n or (np.isnan(X[:, 0, 0]) != ~scored).any():
                 raise SystemExit(f"{rep}_{span}.npy: NaN rows are not the unscored sites")
     return m
@@ -635,6 +646,32 @@ def span_grid_conv(n_jobs) -> int:
         print(f"    {timing[f'{rep}_{span}']:.0f} s; {(time.perf_counter() - t0) / 60:.1f} min "
               "so far", flush=True)
     (GRID_DIR / "timing-conv.json").write_text(json.dumps(
+        {"blocks_seconds": timing, "total_seconds": time.perf_counter() - t0}, indent=2))
+    return 0
+
+
+def span_grid_data2vec(n_jobs) -> int:
+    """data2vec, normalized and raw, on the grid's four spans: exploratory, not
+    registered (2026-12-02). span_grid_conv's sites, folds and probes, cached
+    beside its blocks in GRID_DIR. Scoring is scripts/score_data2vec.py."""
+    import time
+
+    d = SpanData()
+    check_conv_features(d, DATA2VEC_SPANS_DIR, DATA2VEC_REPRESENTATIONS,
+                        DATA2VEC_REVISIONS)
+    blocks = [(rep, span) for rep in DATA2VEC_REPRESENTATIONS for span in SPANS]
+    print(f"span-grid-data2vec: {len(blocks)} blocks on {int(d.in_grid.sum()):,} sites "
+          f"-> {GRID_DIR}", flush=True)
+    t0 = time.perf_counter()
+    timing = {}
+    for rep, span in blocks:
+        t = time.perf_counter()
+        run_block(d, "probe", rep, span, "joint", False, n_jobs,
+                  features=DATA2VEC_SPANS_DIR, run_dir=GRID_DIR, sites=d.in_grid)
+        timing[f"{rep}_{span}"] = time.perf_counter() - t
+        print(f"    {timing[f'{rep}_{span}']:.0f} s; {(time.perf_counter() - t0) / 60:.1f} min "
+              "so far", flush=True)
+    (GRID_DIR / "timing-data2vec.json").write_text(json.dumps(
         {"blocks_seconds": timing, "total_seconds": time.perf_counter() - t0}, indent=2))
     return 0
 
@@ -1206,6 +1243,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("stage", choices=("gate", "rest", "assemble", "span-repro",
                                           "span-grid", "span-grid-conv",
+                                          "span-grid-data2vec",
                                           "span-grid-context", "span-grid-transfer",
                                           "span-grid-cropped"))
     ap.add_argument("--jobs", type=int, default=-1, help="parallel fits (default: all cores)")
@@ -1220,6 +1258,8 @@ def main() -> int:
         return span_grid(args.jobs)
     if args.stage == "span-grid-conv":
         return span_grid_conv(args.jobs)
+    if args.stage == "span-grid-data2vec":
+        return span_grid_data2vec(args.jobs)
     if args.stage == "span-grid-context":
         return span_grid_context(args.jobs)
     if args.stage == "span-grid-transfer":

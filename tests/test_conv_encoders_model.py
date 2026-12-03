@@ -1,4 +1,4 @@
-"""HuBERT and WavLM base through Wav2Vec2Extractor. Marked `model`; skipped by default.
+"""HuBERT, WavLM and data2vec audio base through Wav2Vec2Extractor. Marked `model`; skipped by default.
 
 Run explicitly, in the container, with the checkpoints cached:
 
@@ -17,7 +17,7 @@ from .test_wav2vec2_geometry import W2V2
 
 pytestmark = pytest.mark.model
 
-NAMES = ("hubert", "wavlm")
+NAMES = ("hubert", "wavlm", "data2vec")
 
 
 @pytest.fixture(scope="module", params=NAMES)
@@ -59,8 +59,9 @@ def test_state_twelve_is_the_model_output(extractor):
 def test_normalize_override_reaches_the_model(extractor):
     """normalize=True must standardize the input whatever the checkpoint says.
 
-    A quiet input is the case where it matters: conv layer 0's GroupNorm does
-    not absorb the gain once the eps term is comparable to the variance.
+    A quiet input is the case where it matters: conv layer 0's GroupNorm (or,
+    for data2vec, its per-frame LayerNorm) does not absorb the gain once the
+    eps term is comparable to the variance.
     """
     torch = pytest.importorskip("torch")
 

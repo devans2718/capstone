@@ -3,7 +3,12 @@
 
 HOW TO RUN
     docker compose run --rm dev python scripts/extract_conv_encoders.py \
-        [--part grid|stops|all] [--limit N]
+        [--set librispeech|data2vec] [--part grid|stops|all] [--limit N]
+
+    --set:        which representations (VARIANT_SETS). librispeech, the
+                  default, is the 2026-11-24 run and writes conv-*; data2vec
+                  (exploratory, 2026-12-02) writes data2vec-* beside it, so
+                  the HuBERT and WavLM files are never rewritten
 
     --part grid:  the pilot's sites: §2's four spans, the context-only span and
                   the preceding stretch without the flap (§8, 2026-11-23)
@@ -40,6 +45,8 @@ WHAT IT WRITES (Buckeye-derived, so /data only, never the repository)
         {rep}_{r,vr,rv,vrv,ctx,v}.npy   (10392, 13, 768) float32
     /data/embeddings/conv-stops-<stops TSV sha256[:12]>/
         {rep}_{s,vs,sv,vsv}.npy          (2433, 13, 768) float32
+    (--set data2vec writes data2vec-spans-* and data2vec-stops-* instead,
+    with reps data2vec and data2vec_raw)
     each with frames.tsv (frames pooled per span, the same for every rep),
     site_ids.txt and extract-manifest.json. Rows not encoded are NaN.
 """
@@ -62,14 +69,25 @@ from extract_span_features import FRAME_DTYPE, mean_pool, plan_spans  # noqa: E4
 from extract_transfer_context import (STOP_SPANS, read_stops,  # noqa: E402
                                       read_track)
 
-# rep -> (checkpoint name in CONV_ENCODERS, normalize the input)
-VARIANTS = {
-    "hubert": ("hubert", True),
-    "wavlm": ("wavlm", True),
-    "wav2vec2_raw": ("wav2vec2", False),
-    "hubert_raw": ("hubert", False),
-    "wavlm_raw": ("wavlm", False),
+# set -> (output directory prefix, {rep -> (checkpoint name in CONV_ENCODERS,
+# normalize the input)}). Each set writes its own directories, so running one
+# never rewrites another's files or manifest.
+VARIANT_SETS = {
+    "librispeech": ("conv", {
+        "hubert": ("hubert", True),
+        "wavlm": ("wavlm", True),
+        "wav2vec2_raw": ("wav2vec2", False),
+        "hubert_raw": ("hubert", False),
+        "wavlm_raw": ("wavlm", False),
+    }),
+    # Exploratory, not registered (scope-check brief, 2026-12-02). Normalized
+    # is also data2vec's own pretraining convention; raw is reported beside it.
+    "data2vec": ("data2vec", {
+        "data2vec": ("data2vec", True),
+        "data2vec_raw": ("data2vec", False),
+    }),
 }
+VARIANTS = VARIANT_SETS["librispeech"][1]   # the 2026-11-24 run's, as before
 CHECK = "wav2vec2"          # normalized: the registered run, compared not written
 GRID_SPANS = ("r", "vr", "rv", "vrv", "ctx", "v")
 SHAPE = (13, 768)
@@ -78,17 +96,21 @@ SHAPE = (13, 768)
 class Encoders:
     """The six passes over one excerpt, and the one frame rule they share."""
 
-    def __init__(self):
+    def __init__(self, variant_set: str = "librispeech"):
         from capstone.encoders.extraction import CONV_ENCODERS, Wav2Vec2Extractor
 
+        self.prefix, self.variants = VARIANT_SETS[variant_set]
+        self.variant_set = variant_set
         self.ext = {rep: Wav2Vec2Extractor.load_named(name, normalize=norm)
-                    for rep, (name, norm) in {**VARIANTS, CHECK: ("wav2vec2", True)}.items()}
+                    for rep, (name, norm) in
+                    {**self.variants, CHECK: ("wav2vec2", True)}.items()}
         self.rule = self.ext[CHECK]
         for rep, e in self.ext.items():
             if e.geometry != self.rule.geometry:
                 raise SystemExit(f"{rep}'s frame geometry {e.geometry} is not "
                                  f"wav2vec2-base's {self.rule.geometry}")
-        self.revisions = {name: CONV_ENCODERS[name][1] for name, _ in VARIANTS.values()}
+        self.revisions = {name: CONV_ENCODERS[name][1]
+                          for name, _ in (*self.variants.values(), (CHECK, True))}
         self.normalize = {rep: e.feature_extractor.do_normalize for rep, e in self.ext.items()}
         print(f"device {self.rule.device}; revisions {self.revisions}; "
               f"normalize {self.normalize}", flush=True)
@@ -146,11 +168,11 @@ class Check:
         return ok, out
 
 
-def open_arrays(out, n, spans):
+def open_arrays(out, n, spans, variants):
     import numpy as np
 
     arrays = {}
-    for rep in VARIANTS:
+    for rep in variants:
         for span in spans:
             a = np.lib.format.open_memmap(out / f"{rep}_{span}.npy", mode="w+",
                                           dtype=np.float32, shape=(n, *SHAPE))
@@ -190,8 +212,9 @@ def base_manifest(enc, limit):
 
     return {
         "code_commit": code_commit(),
+        "variant_set": enc.variant_set,
         "variants": {rep: {"checkpoint": name, "normalize": norm}
-                     for rep, (name, norm) in VARIANTS.items()},
+                     for rep, (name, norm) in enc.variants.items()},
         "checkpoint_revisions": enc.revisions,
         "check": f"{CHECK}, normalized, against the stored registered run",
         "context_ms": CONTEXT_MS,
@@ -220,14 +243,14 @@ def extract_grid(enc, limit):
     sites, inv_hash = read_sites()
     n = len(sites)
     plans, digest = plan_spans(sites)
-    out = EMBEDDINGS / f"conv-spans-{inv_hash[:12]}"
+    out = EMBEDDINGS / f"{enc.prefix}-spans-{inv_hash[:12]}"
     out.mkdir(parents=True, exist_ok=True)
     spans_dir = EMBEDDINGS / f"spans-{inv_hash[:12]}"
     context_dir = EMBEDDINGS / f"context-{inv_hash[:12]}"
     check = Check({**{s: spans_dir / f"wav2vec2_{s}.npy" for s in ("r", "vr", "rv", "vrv")},
                    **{s: context_dir / f"wav2vec2_{s}.npy" for s in ("ctx", "v")}})
     print(f"\nGRID: {len(plans):,} sites planned -> {out}", flush=True)
-    arrays = open_arrays(out, n, GRID_SPANS)
+    arrays = open_arrays(out, n, GRID_SPANS, enc.variants)
     n_frames = {span: np.zeros(n, dtype=np.int32) for span in GRID_SPANS}
     n_v_empty = 0
 
@@ -255,7 +278,7 @@ def extract_grid(enc, limit):
                         continue
                     raise SystemExit(f"{s['site_id']}: no frame in span {span}")
                 n_frames[span][i] = len(sel)
-                for rep in VARIANTS:
+                for rep in enc.variants:
                     arrays[rep, span][i] = mean_pool(frames[rep], sel)
                 check(span, i, mean_pool(frames[CHECK], sel))
             encoded.append(i)
@@ -296,12 +319,12 @@ def extract_stops(enc, limit):
     stops, inv_hash, set_hashes = read_stops()
     n = len(stops)
     tsv_hash = hashlib.sha256(STOPS_TSV.read_bytes()).hexdigest()
-    out = EMBEDDINGS / f"conv-stops-{tsv_hash[:12]}"
+    out = EMBEDDINGS / f"{enc.prefix}-stops-{tsv_hash[:12]}"
     out.mkdir(parents=True, exist_ok=True)
     stored = EMBEDDINGS / f"transfer-stops-{tsv_hash[:12]}"
     check = Check({span: stored / f"wav2vec2_{span}.npy" for span in STOP_SPANS})
     print(f"\nSTOPS: {n:,} stops -> {out}", flush=True)
-    arrays = open_arrays(out, n, STOP_SPANS)
+    arrays = open_arrays(out, n, STOP_SPANS, enc.variants)
     n_frames = {span: np.zeros(n, dtype=np.int32) for span in STOP_SPANS}
 
     done, encoded, skipped_clamped = 0, [], []
@@ -330,7 +353,7 @@ def extract_stops(enc, limit):
                 if len(sel) == 0:
                     raise SystemExit(f"{s['site_id']}: no frame in span {span}")
                 n_frames[span][i] = len(sel)
-                for rep in VARIANTS:
+                for rep in enc.variants:
                     arrays[rep, span][i] = mean_pool(frames[rep], sel)
                 check(span, i, mean_pool(frames[CHECK], sel))
             encoded.append(i)
@@ -362,10 +385,12 @@ def extract_stops(enc, limit):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--set", dest="variant_set", choices=tuple(VARIANT_SETS),
+                    default="librispeech")
     ap.add_argument("--part", choices=("grid", "stops", "all"), default="all")
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
-    enc = Encoders()
+    enc = Encoders(args.variant_set)
     rc = 0
     if args.part in ("grid", "all"):
         rc |= extract_grid(enc, args.limit)
