@@ -114,11 +114,22 @@ HUBERT_REVISION = "dba3bb0"
 WAVLM_MODEL_ID = "microsoft/wavlm-base"
 WAVLM_REVISION = "efa81aa"
 
+# data2vec audio base (Baevski et al. 2022): wav2vec2-base's conv kernels and
+# strides, so the same geometry, and the same 13 x 768 states with no final
+# norm. Its conv layers differ: no bias, and a per-frame LayerNorm after every
+# one instead of a GroupNorm on layer 0. Pretrained on LibriSpeech 960 h with
+# normalized input (fairseq task normalize: true; do_normalize true here).
+# Exploratory, not registered (scope-check brief, 2026-12-02). 1f5a640 is the
+# repo head; its weights date from 4b2131d, and 1f5a640 only adds the README.
+DATA2VEC_MODEL_ID = "facebook/data2vec-audio-base"
+DATA2VEC_REVISION = "1f5a640"
+
 # name -> (model id, revision): every encoder Wav2Vec2Extractor can load.
 CONV_ENCODERS = {
     "wav2vec2": (W2V2_MODEL_ID, W2V2_REVISION),
     "hubert": (HUBERT_MODEL_ID, HUBERT_REVISION),
     "wavlm": (WAVLM_MODEL_ID, WAVLM_REVISION),
+    "data2vec": (DATA2VEC_MODEL_ID, DATA2VEC_REVISION),
 }
 
 
@@ -403,7 +414,8 @@ class WavJEPAExtractor:
 class Wav2Vec2Extractor:
     """Frozen wav2vec 2.0 base, all 13 hidden states. One utterance per call.
 
-    Also HuBERT and WavLM base (CONV_ENCODERS): same conv stack, same 13
+    Also HuBERT, WavLM and data2vec audio base (CONV_ENCODERS): same conv
+    kernels and strides, same 13
     states, index 0 the normed transformer input and index 12 the output, with
     no final norm (checked 2026-11-24, tests/test_wav2vec2_model.py). The
     model class follows the checkpoint's model_type.
@@ -436,8 +448,9 @@ class Wav2Vec2Extractor:
         """Load a checkpoint; `normalize` overrides its feature extractor's
         do_normalize (None keeps the checkpoint's own setting)."""
         import torch
-        from transformers import (AutoConfig, AutoFeatureExtractor, HubertModel,
-                                  Wav2Vec2Model, WavLMModel)
+        from transformers import (AutoConfig, AutoFeatureExtractor,
+                                  Data2VecAudioModel, HubertModel, Wav2Vec2Model,
+                                  WavLMModel)
 
         if device is None:
             device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -446,10 +459,12 @@ class Wav2Vec2Extractor:
         # checkpoint, and this loads it without the quantizer and projection heads.
         model_type = AutoConfig.from_pretrained(model_id, revision=revision).model_type
         model_cls = {"wav2vec2": Wav2Vec2Model, "hubert": HubertModel,
-                     "wavlm": WavLMModel}.get(model_type)
+                     "wavlm": WavLMModel,
+                     "data2vec-audio": Data2VecAudioModel}.get(model_type)
         if model_cls is None:
             raise ValueError(f"{model_id} is a {model_type!r} checkpoint; "
-                             "Wav2Vec2Extractor loads wav2vec2, hubert or wavlm")
+                             "Wav2Vec2Extractor loads wav2vec2, hubert, wavlm "
+                             "or data2vec-audio")
         model = model_cls.from_pretrained(model_id, revision=revision)
         model.eval()
         model.requires_grad_(False)
