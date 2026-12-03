@@ -25,6 +25,9 @@ Co-Design).
 | `representation_communities.py` | Exploratory, not registered: Louvain communities over each representation's kNN graph (ɾ span; wav2vec2-base L9, WavJEPA L3, MFCC), compared by AMI with the environments, speaker, word, lemma and the Site–Phone partition. No Neo4j |
 | `communities/representation/summary.json` | Generated. That run's aggregates: stability, AMI, and per community the word concentration with Wilson and word-resampled intervals |
 | `plot_representation_communities.py` | The comparison heatmap and the per-community /t/–/d/ chart, as PNGs into `communities/representation/` |
+| `community_sweep.py` | Exploratory, not registered: the 10-30 run extended to HuBERT base and WavLM base (run 1, each encoder at its best ɾ layer, reproducing the 10-30 rows exactly) and a sweep over all 13 layers of the four encoders (k = 15, seeds 1–20), with a word-resampled AMI interval for /t/–/d/ and speaker. No Neo4j |
+| `communities/representation/summary-four-encoders.json`, `layer-sweep.json` | Generated. Aggregates of run 1 and of the sweep |
+| `plot_community_sweep.py` | Run 1's comparison and crosstab (`four-encoders-*.png`), and AMI by layer (`layer-sweep*.png`), into `communities/representation/` |
 | `run_ablation.py` | The Challenge 4 Co-Design ablation: GraphRAG without (A) and with (B) the `communities` retrieval, 8 questions × 3 runs each, scored for routing, grounding and outcome against answer keys fixed before the runs |
 | `graphrag-runs/codesign-ablation/` | That ablation's saved runs, per-run scores, the summary table and `ablation-outcomes.png` |
 | `plot_ablation.py` | The ablation's outcomes per question, A beside B, as a slide PNG (no API calls) |

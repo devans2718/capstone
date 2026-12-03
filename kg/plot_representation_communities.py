@@ -134,11 +134,13 @@ def comparison_figure(s: dict, out: Path) -> None:
     plt.close(fig)
 
 
-def crosstab_figure(s: dict, out: Path) -> None:
+def crosstab_figure(s: dict, out: Path, width: float = 16, wrap_titles: bool = False,
+                    xmax: float = 0.65) -> None:
+    """width, wrap_titles and xmax: for more panels than 10-30's three; the defaults draw 10-30's."""
     base = s["sites"]["base_share_d"]
     reps = s["representations"]
     n_max = max(len(v["communities"]) for v in reps.values())
-    fig, axes = plt.subplots(1, len(reps), figsize=(16, 0.42 * n_max + 2.2),
+    fig, axes = plt.subplots(1, len(reps), figsize=(width, 0.42 * n_max + 2.2),
                              facecolor=SURFACE, sharex=True)
     for ax, (rep, v) in zip(axes, reps.items()):
         style(ax)
@@ -156,12 +158,13 @@ def crosstab_figure(s: dict, out: Path) -> None:
             f"C{c['number']}  {c['n_sites']:,} sites · {c['n_words']} words · "
             f"top 5 {100 * c['top5_word_share']:.0f}%" for c in cs], fontsize=8)
         ax.set_ylim(n_max - 0.5, -0.8)
-        ax.set_xlim(0, 0.65)
+        ax.set_xlim(0, xmax)
         ax.xaxis.set_major_formatter(lambda x, _: f"{100 * x:.0f}%")
         ax.grid(axis="x", color=GRID, lw=0.6)
         ax.set_axisbelow(True)
         iv = v["intervals"]
-        ax.set_title(f"{NAMES[rep]} L{v['layer']}: {iv['exclude_base_word_resampled']} of "
+        ax.set_title(f"{NAMES[rep]} L{v['layer']}:{chr(10) if wrap_titles else ' '}"
+                     f"{iv['exclude_base_word_resampled']} of "
                      f"{iv['n_communities']} exclude the base rate by word "
                      f"({iv['exclude_base_wilson']} by Wilson)",
                      color=INK, fontsize=10, loc="left")

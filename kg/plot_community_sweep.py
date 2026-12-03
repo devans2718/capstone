@@ -65,10 +65,13 @@ CAPTION = ("Exploratory, not registered: no predictions written before the run, 
 def run1_figures(out: Path) -> list[Path]:
     s = json.loads(RUN1.read_text())
     prc.NAMES.update(NAMES)
-    prc.CAPTION = CAPTION
+    # Two lines, below the /t/-/d/ panel's two-line axis label.
+    prc.CAPTION = "\n\n\n" + CAPTION.replace(" ɾ span", "\nɾ span")
     a, b = out / "four-encoders-comparison.png", out / "four-encoders-crosstab.png"
     prc.comparison_figure(s, a)
-    prc.crosstab_figure(s, b)
+    top = max(max(c["word_resampled_95"][1], c["wilson_95"][1])
+              for v in s["representations"].values() for c in v["communities"])
+    prc.crosstab_figure(s, b, width=30, wrap_titles=True, xmax=min(1.0, top + 0.03))
     return [a, b]
 
 
@@ -152,15 +155,19 @@ def intervals_figure(s: dict, out: Path) -> Path:
                plt.Line2D([], [], color=MFCC, lw=1.5, ls=(0, (4, 3)), label="MFCC"),
                plt.Rectangle((0, 0), 1, 1, color=MFCC, alpha=0.12,
                              label="MFCC's interval, words resampled")]
-    fig.legend(handles=handles, loc="upper right", ncol=5, frameon=False, labelcolor=INK_2,
-               fontsize=9, bbox_to_anchor=(0.995, 1.0))
+    fig.legend(handles=handles, loc="upper left", ncol=5, frameon=False, labelcolor=INK_2,
+               fontsize=9, bbox_to_anchor=(0.005, 0.975))
     fig.suptitle("/t/–/d/ and speaker by layer: how far the AMI moves with the words and "
                  "with the seed", color=INK, fontsize=13, x=0.01, ha="left", y=1.0)
-    fig.text(0.01, -0.04, CAPTION + "\nWord interval: over the fixed seeded partition, words "
+    fig.text(0.01, -0.005, CAPTION + "\nWord interval: over the fixed seeded partition, words "
              "(type_key) drawn with replacement, all of a word's tokens kept; 1,000 draws, "
-             "2.5–97.5 percentiles.\nIt shows scale only and no comparison is called by it.",
-             color=INK_2, fontsize=8.5)
-    fig.tight_layout(rect=(0, 0, 1, 0.96))
+             "2.5–97.5 percentiles.\nIt shows scale only and no comparison is called by it. "
+             "Resampling repeats tokens, and each copy keeps its speaker and its community, "
+             "which raises the speaker AMI.\nFor speaker, the seeded value sits below the "
+             "interval at 30 of 52 layers, so read that interval's width, not its position. "
+             "For /t/–/d/ it contains the seeded value at all 52.",
+             color=INK_2, fontsize=8.5, va="top")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     path = out / "layer-sweep-intervals.png"
     fig.savefig(path, dpi=200, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)

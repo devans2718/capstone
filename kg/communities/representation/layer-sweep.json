@@ -1,0 +1,4728 @@
+{
+ "exploratory": "not registered; no predictions written before the run; no probe trained, retrained or tuned",
+ "code_commit": "22482216bc209627c72fd626631d7ab6e8756c68",
+ "sites": {
+  "n": 10334,
+  "n_d": 2513,
+  "base_share_d": 0.2432,
+  "speakers": 40,
+  "words": 983,
+  "lemmas": 855,
+  "top5_word_share": 0.2863
+ },
+ "setup": {
+  "features": {
+   "wavjepa": "/data/embeddings/spans-b378c303ca90",
+   "wav2vec2": "/data/embeddings/spans-b378c303ca90",
+   "mfcc": "/data/embeddings/spans-b378c303ca90",
+   "hubert": "/data/embeddings/conv-spans-b378c303ca90",
+   "wavlm": "/data/embeddings/conv-spans-b378c303ca90"
+  },
+  "input": "normalized",
+  "span": "r",
+  "layers": {
+   "wavjepa": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "wav2vec2": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "hubert": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "wavlm": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "mfcc": [
+    0
+   ]
+  },
+  "standardize": "z-score per dimension over the grid's sites",
+  "metric": "cosine",
+  "k": 15,
+  "graph": "undirected union of kNN edges, unweighted",
+  "algorithm": "louvain (networkx 3.7)",
+  "resolution": 1.0,
+  "seed": 20261030,
+  "comparison": "adjusted mutual information (sklearn, arithmetic)",
+  "ami_word_resampled": {
+   "targets": [
+    "label",
+    "speaker"
+   ],
+   "unit": "type_key",
+   "resamples": 1000,
+   "seed": 20261202,
+   "partition": "the seeded one, fixed",
+   "use": "scale only; nothing is called by it"
+  },
+  "per_layer": "seeded partition and stability seeds 1-20; k = 15 only; no k-sensitivity, no per-community intervals",
+  "best_layers_match_run_1": {
+   "wavjepa": 3,
+   "wav2vec2": 9,
+   "hubert": 11,
+   "wavlm": 12,
+   "mfcc": 0
+  }
+ },
+ "encoders": {
+  "wavjepa": {
+   "0": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 12,
+     "modularity": 0.6347
+    },
+    "comparison": {
+     "label": 0.0022,
+     "vowel": 0.0133,
+     "following": 0.0173,
+     "pair": 0.0198,
+     "speaker": 0.2019,
+     "word": 0.0206,
+     "lemma": 0.0199,
+     "site_phone": 0.0149
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       10
+      ],
+      [
+       11,
+       8
+      ],
+      [
+       12,
+       1
+      ]
+     ],
+     "modularity_min": 0.6322,
+     "modularity_max": 0.6453,
+     "ari_vs_seeded_min": 0.367,
+     "ari_vs_seeded_median": 0.447,
+     "ami_range": {
+      "label": [
+       0.0006,
+       0.003
+      ],
+      "vowel": [
+       0.0059,
+       0.0103
+      ],
+      "following": [
+       0.0071,
+       0.0174
+      ],
+      "pair": [
+       0.009,
+       0.0183
+      ],
+      "speaker": [
+       0.1769,
+       0.2173
+      ],
+      "word": [
+       0.0102,
+       0.0169
+      ],
+      "lemma": [
+       0.01,
+       0.0165
+      ],
+      "site_phone": [
+       0.0067,
+       0.0123
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0008,
+      0.0055
+     ],
+     "speaker": [
+      0.2016,
+      0.2162
+     ]
+    },
+    "seconds": 88
+   },
+   "1": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 13,
+     "modularity": 0.6383
+    },
+    "comparison": {
+     "label": 0.0012,
+     "vowel": 0.007,
+     "following": 0.0109,
+     "pair": 0.0143,
+     "speaker": 0.294,
+     "word": 0.0199,
+     "lemma": 0.0191,
+     "site_phone": 0.009
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       6
+      ],
+      [
+       11,
+       8
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       13,
+       2
+      ]
+     ],
+     "modularity_min": 0.6329,
+     "modularity_max": 0.6467,
+     "ari_vs_seeded_min": 0.434,
+     "ari_vs_seeded_median": 0.509,
+     "ami_range": {
+      "label": [
+       0.0003,
+       0.0018
+      ],
+      "vowel": [
+       0.0049,
+       0.0113
+      ],
+      "following": [
+       0.0082,
+       0.0154
+      ],
+      "pair": [
+       0.0101,
+       0.0184
+      ],
+      "speaker": [
+       0.2745,
+       0.3089
+      ],
+      "word": [
+       0.0152,
+       0.0223
+      ],
+      "lemma": [
+       0.0149,
+       0.0215
+      ],
+      "site_phone": [
+       0.0059,
+       0.0123
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0005,
+      0.0038
+     ],
+     "speaker": [
+      0.2906,
+      0.3085
+     ]
+    },
+    "seconds": 81
+   },
+   "2": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.6106
+    },
+    "comparison": {
+     "label": 0.0011,
+     "vowel": 0.0105,
+     "following": 0.0161,
+     "pair": 0.0198,
+     "speaker": 0.3049,
+     "word": 0.0237,
+     "lemma": 0.0226,
+     "site_phone": 0.0117
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       8
+      ],
+      [
+       11,
+       6
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       13,
+       2
+      ]
+     ],
+     "modularity_min": 0.5987,
+     "modularity_max": 0.6172,
+     "ari_vs_seeded_min": 0.475,
+     "ari_vs_seeded_median": 0.549,
+     "ami_range": {
+      "label": [
+       0.0011,
+       0.0026
+      ],
+      "vowel": [
+       0.011,
+       0.0226
+      ],
+      "following": [
+       0.0159,
+       0.0364
+      ],
+      "pair": [
+       0.0204,
+       0.0369
+      ],
+      "speaker": [
+       0.2773,
+       0.305
+      ],
+      "word": [
+       0.0227,
+       0.0412
+      ],
+      "lemma": [
+       0.0216,
+       0.0397
+      ],
+      "site_phone": [
+       0.012,
+       0.0241
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0005,
+      0.0037
+     ],
+     "speaker": [
+      0.2983,
+      0.3198
+     ]
+    },
+    "seconds": 78
+   },
+   "3": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 12,
+     "modularity": 0.5996
+    },
+    "comparison": {
+     "label": 0.0024,
+     "vowel": 0.0362,
+     "following": 0.027,
+     "pair": 0.0427,
+     "speaker": 0.2343,
+     "word": 0.045,
+     "lemma": 0.0448,
+     "site_phone": 0.0277
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       2
+      ],
+      [
+       11,
+       9
+      ],
+      [
+       12,
+       7
+      ],
+      [
+       13,
+       2
+      ]
+     ],
+     "modularity_min": 0.5938,
+     "modularity_max": 0.608,
+     "ari_vs_seeded_min": 0.408,
+     "ari_vs_seeded_median": 0.471,
+     "ami_range": {
+      "label": [
+       0.0014,
+       0.0029
+      ],
+      "vowel": [
+       0.0239,
+       0.0514
+      ],
+      "following": [
+       0.0217,
+       0.0415
+      ],
+      "pair": [
+       0.0313,
+       0.0573
+      ],
+      "speaker": [
+       0.2091,
+       0.2724
+      ],
+      "word": [
+       0.0352,
+       0.0575
+      ],
+      "lemma": [
+       0.0348,
+       0.0568
+      ],
+      "site_phone": [
+       0.0227,
+       0.0361
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0013,
+      0.0069
+     ],
+     "speaker": [
+      0.2292,
+      0.2516
+     ]
+    },
+    "seconds": 77
+   },
+   "4": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 13,
+     "modularity": 0.6101
+    },
+    "comparison": {
+     "label": 0.0026,
+     "vowel": 0.0188,
+     "following": 0.0254,
+     "pair": 0.0324,
+     "speaker": 0.2854,
+     "word": 0.0331,
+     "lemma": 0.0326,
+     "site_phone": 0.0228
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       1
+      ],
+      [
+       11,
+       5
+      ],
+      [
+       12,
+       9
+      ],
+      [
+       13,
+       4
+      ],
+      [
+       14,
+       1
+      ]
+     ],
+     "modularity_min": 0.6096,
+     "modularity_max": 0.6241,
+     "ari_vs_seeded_min": 0.34,
+     "ari_vs_seeded_median": 0.386,
+     "ami_range": {
+      "label": [
+       0.001,
+       0.0025
+      ],
+      "vowel": [
+       0.0148,
+       0.0207
+      ],
+      "following": [
+       0.0211,
+       0.0327
+      ],
+      "pair": [
+       0.028,
+       0.034
+      ],
+      "speaker": [
+       0.2389,
+       0.2817
+      ],
+      "word": [
+       0.0269,
+       0.033
+      ],
+      "lemma": [
+       0.0264,
+       0.0328
+      ],
+      "site_phone": [
+       0.0182,
+       0.0291
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0014,
+      0.0062
+     ],
+     "speaker": [
+      0.279,
+      0.3031
+     ]
+    },
+    "seconds": 76
+   },
+   "5": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 14,
+     "modularity": 0.6012
+    },
+    "comparison": {
+     "label": 0.002,
+     "vowel": 0.0255,
+     "following": 0.0281,
+     "pair": 0.0359,
+     "speaker": 0.3029,
+     "word": 0.0373,
+     "lemma": 0.0377,
+     "site_phone": 0.027
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       1
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       13,
+       4
+      ]
+     ],
+     "modularity_min": 0.6047,
+     "modularity_max": 0.6172,
+     "ari_vs_seeded_min": 0.305,
+     "ari_vs_seeded_median": 0.417,
+     "ami_range": {
+      "label": [
+       0.0007,
+       0.0029
+      ],
+      "vowel": [
+       0.0146,
+       0.0263
+      ],
+      "following": [
+       0.0226,
+       0.0326
+      ],
+      "pair": [
+       0.0271,
+       0.0402
+      ],
+      "speaker": [
+       0.2602,
+       0.3191
+      ],
+      "word": [
+       0.0261,
+       0.035
+      ],
+      "lemma": [
+       0.0261,
+       0.0347
+      ],
+      "site_phone": [
+       0.0203,
+       0.0307
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0009,
+      0.0062
+     ],
+     "speaker": [
+      0.2999,
+      0.3205
+     ]
+    },
+    "seconds": 78
+   },
+   "6": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 13,
+     "modularity": 0.5968
+    },
+    "comparison": {
+     "label": 0.0021,
+     "vowel": 0.0202,
+     "following": 0.0255,
+     "pair": 0.0328,
+     "speaker": 0.2612,
+     "word": 0.0341,
+     "lemma": 0.0346,
+     "site_phone": 0.0237
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       1
+      ],
+      [
+       11,
+       6
+      ],
+      [
+       12,
+       12
+      ],
+      [
+       14,
+       1
+      ]
+     ],
+     "modularity_min": 0.5861,
+     "modularity_max": 0.6008,
+     "ari_vs_seeded_min": 0.391,
+     "ari_vs_seeded_median": 0.51,
+     "ami_range": {
+      "label": [
+       0.0007,
+       0.0023
+      ],
+      "vowel": [
+       0.0135,
+       0.0207
+      ],
+      "following": [
+       0.0207,
+       0.0293
+      ],
+      "pair": [
+       0.0268,
+       0.0328
+      ],
+      "speaker": [
+       0.2404,
+       0.2786
+      ],
+      "word": [
+       0.0261,
+       0.0376
+      ],
+      "lemma": [
+       0.0261,
+       0.0369
+      ],
+      "site_phone": [
+       0.0174,
+       0.0264
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0012,
+      0.0059
+     ],
+     "speaker": [
+      0.2561,
+      0.279
+     ]
+    },
+    "seconds": 79
+   },
+   "7": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 12,
+     "modularity": 0.5824
+    },
+    "comparison": {
+     "label": 0.0029,
+     "vowel": 0.0226,
+     "following": 0.0279,
+     "pair": 0.0366,
+     "speaker": 0.2226,
+     "word": 0.0369,
+     "lemma": 0.036,
+     "site_phone": 0.0262
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       2
+      ],
+      [
+       11,
+       2
+      ],
+      [
+       12,
+       10
+      ],
+      [
+       13,
+       6
+      ]
+     ],
+     "modularity_min": 0.5697,
+     "modularity_max": 0.5822,
+     "ari_vs_seeded_min": 0.332,
+     "ari_vs_seeded_median": 0.468,
+     "ami_range": {
+      "label": [
+       0.0011,
+       0.0038
+      ],
+      "vowel": [
+       0.013,
+       0.0276
+      ],
+      "following": [
+       0.0196,
+       0.031
+      ],
+      "pair": [
+       0.0251,
+       0.041
+      ],
+      "speaker": [
+       0.172,
+       0.2238
+      ],
+      "word": [
+       0.0263,
+       0.0412
+      ],
+      "lemma": [
+       0.0255,
+       0.0407
+      ],
+      "site_phone": [
+       0.019,
+       0.0312
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0015,
+      0.0076
+     ],
+     "speaker": [
+      0.2202,
+      0.2402
+     ]
+    },
+    "seconds": 78
+   },
+   "8": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 13,
+     "modularity": 0.5703
+    },
+    "comparison": {
+     "label": 0.0035,
+     "vowel": 0.0291,
+     "following": 0.0362,
+     "pair": 0.0438,
+     "speaker": 0.1717,
+     "word": 0.0396,
+     "lemma": 0.0395,
+     "site_phone": 0.0371
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       2
+      ],
+      [
+       11,
+       14
+      ],
+      [
+       12,
+       4
+      ]
+     ],
+     "modularity_min": 0.5662,
+     "modularity_max": 0.5822,
+     "ari_vs_seeded_min": 0.317,
+     "ari_vs_seeded_median": 0.433,
+     "ami_range": {
+      "label": [
+       0.0024,
+       0.0042
+      ],
+      "vowel": [
+       0.0221,
+       0.0298
+      ],
+      "following": [
+       0.0259,
+       0.0376
+      ],
+      "pair": [
+       0.034,
+       0.0434
+      ],
+      "speaker": [
+       0.137,
+       0.1909
+      ],
+      "word": [
+       0.0323,
+       0.0395
+      ],
+      "lemma": [
+       0.032,
+       0.039
+      ],
+      "site_phone": [
+       0.0257,
+       0.0371
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0018,
+      0.0087
+     ],
+     "speaker": [
+      0.1678,
+      0.1922
+     ]
+    },
+    "seconds": 79
+   },
+   "9": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 9,
+     "modularity": 0.5635
+    },
+    "comparison": {
+     "label": 0.0023,
+     "vowel": 0.0255,
+     "following": 0.027,
+     "pair": 0.0366,
+     "speaker": 0.0953,
+     "word": 0.0331,
+     "lemma": 0.0333,
+     "site_phone": 0.0279
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       1
+      ],
+      [
+       10,
+       6
+      ],
+      [
+       11,
+       8
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       13,
+       1
+      ]
+     ],
+     "modularity_min": 0.5708,
+     "modularity_max": 0.5808,
+     "ari_vs_seeded_min": 0.372,
+     "ari_vs_seeded_median": 0.424,
+     "ami_range": {
+      "label": [
+       0.0022,
+       0.0043
+      ],
+      "vowel": [
+       0.0219,
+       0.0306
+      ],
+      "following": [
+       0.0245,
+       0.0346
+      ],
+      "pair": [
+       0.0319,
+       0.0431
+      ],
+      "speaker": [
+       0.1067,
+       0.1596
+      ],
+      "word": [
+       0.0303,
+       0.0387
+      ],
+      "lemma": [
+       0.0303,
+       0.0385
+      ],
+      "site_phone": [
+       0.0259,
+       0.0367
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0008,
+      0.0072
+     ],
+     "speaker": [
+      0.0943,
+      0.1102
+     ]
+    },
+    "seconds": 77
+   },
+   "10": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 9,
+     "modularity": 0.5938
+    },
+    "comparison": {
+     "label": 0.0033,
+     "vowel": 0.0225,
+     "following": 0.0294,
+     "pair": 0.0356,
+     "speaker": 0.0743,
+     "word": 0.0317,
+     "lemma": 0.0321,
+     "site_phone": 0.0285
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       11
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       11,
+       2
+      ]
+     ],
+     "modularity_min": 0.5798,
+     "modularity_max": 0.6001,
+     "ari_vs_seeded_min": 0.45,
+     "ari_vs_seeded_median": 0.524,
+     "ami_range": {
+      "label": [
+       0.002,
+       0.0036
+      ],
+      "vowel": [
+       0.0209,
+       0.0264
+      ],
+      "following": [
+       0.0235,
+       0.0337
+      ],
+      "pair": [
+       0.0299,
+       0.0391
+      ],
+      "speaker": [
+       0.0583,
+       0.091
+      ],
+      "word": [
+       0.0293,
+       0.0365
+      ],
+      "lemma": [
+       0.0295,
+       0.0363
+      ],
+      "site_phone": [
+       0.0223,
+       0.0329
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0016,
+      0.0084
+     ],
+     "speaker": [
+      0.0751,
+      0.0874
+     ]
+    },
+    "seconds": 79
+   },
+   "11": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 9,
+     "modularity": 0.5974
+    },
+    "comparison": {
+     "label": 0.004,
+     "vowel": 0.0236,
+     "following": 0.0297,
+     "pair": 0.0366,
+     "speaker": 0.0624,
+     "word": 0.0325,
+     "lemma": 0.0331,
+     "site_phone": 0.0309
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       7
+      ],
+      [
+       10,
+       12
+      ]
+     ],
+     "modularity_min": 0.5856,
+     "modularity_max": 0.6017,
+     "ari_vs_seeded_min": 0.461,
+     "ari_vs_seeded_median": 0.541,
+     "ami_range": {
+      "label": [
+       0.0022,
+       0.0043
+      ],
+      "vowel": [
+       0.0213,
+       0.0277
+      ],
+      "following": [
+       0.0275,
+       0.0333
+      ],
+      "pair": [
+       0.0342,
+       0.0394
+      ],
+      "speaker": [
+       0.0563,
+       0.0741
+      ],
+      "word": [
+       0.0283,
+       0.0343
+      ],
+      "lemma": [
+       0.0288,
+       0.0344
+      ],
+      "site_phone": [
+       0.0283,
+       0.0323
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0018,
+      0.009
+     ],
+     "speaker": [
+      0.0636,
+      0.0741
+     ]
+    },
+    "seconds": 78
+   },
+   "12": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 9,
+     "modularity": 0.5854
+    },
+    "comparison": {
+     "label": 0.0029,
+     "vowel": 0.0211,
+     "following": 0.028,
+     "pair": 0.0329,
+     "speaker": 0.0587,
+     "word": 0.0316,
+     "lemma": 0.0311,
+     "site_phone": 0.0291
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       5
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       11,
+       1
+      ]
+     ],
+     "modularity_min": 0.5753,
+     "modularity_max": 0.5882,
+     "ari_vs_seeded_min": 0.35,
+     "ari_vs_seeded_median": 0.445,
+     "ami_range": {
+      "label": [
+       0.0017,
+       0.0038
+      ],
+      "vowel": [
+       0.0184,
+       0.0333
+      ],
+      "following": [
+       0.0263,
+       0.0354
+      ],
+      "pair": [
+       0.0313,
+       0.0402
+      ],
+      "speaker": [
+       0.0477,
+       0.0686
+      ],
+      "word": [
+       0.026,
+       0.0381
+      ],
+      "lemma": [
+       0.026,
+       0.0385
+      ],
+      "site_phone": [
+       0.0255,
+       0.0347
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0011,
+      0.0082
+     ],
+     "speaker": [
+      0.0598,
+      0.0704
+     ]
+    },
+    "seconds": 75
+   }
+  },
+  "wav2vec2": {
+   "0": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 11,
+     "modularity": 0.5788
+    },
+    "comparison": {
+     "label": 0.0036,
+     "vowel": 0.0799,
+     "following": 0.0586,
+     "pair": 0.0891,
+     "speaker": 0.2018,
+     "word": 0.083,
+     "lemma": 0.0827,
+     "site_phone": 0.0669
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       3
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       12,
+       6
+      ],
+      [
+       13,
+       3
+      ]
+     ],
+     "modularity_min": 0.574,
+     "modularity_max": 0.5903,
+     "ari_vs_seeded_min": 0.377,
+     "ari_vs_seeded_median": 0.458,
+     "ami_range": {
+      "label": [
+       0.0035,
+       0.0054
+      ],
+      "vowel": [
+       0.0593,
+       0.0939
+      ],
+      "following": [
+       0.0483,
+       0.0777
+      ],
+      "pair": [
+       0.0733,
+       0.1095
+      ],
+      "speaker": [
+       0.1944,
+       0.2228
+      ],
+      "word": [
+       0.0633,
+       0.0953
+      ],
+      "lemma": [
+       0.0622,
+       0.0927
+      ],
+      "site_phone": [
+       0.0558,
+       0.0804
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0012,
+      0.012
+     ],
+     "speaker": [
+      0.1974,
+      0.2232
+     ]
+    },
+    "seconds": 87
+   },
+   "1": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 11,
+     "modularity": 0.5824
+    },
+    "comparison": {
+     "label": 0.0045,
+     "vowel": 0.0595,
+     "following": 0.0415,
+     "pair": 0.0654,
+     "speaker": 0.1854,
+     "word": 0.0664,
+     "lemma": 0.0657,
+     "site_phone": 0.0442
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       2
+      ],
+      [
+       10,
+       8
+      ],
+      [
+       11,
+       9
+      ],
+      [
+       12,
+       1
+      ]
+     ],
+     "modularity_min": 0.5771,
+     "modularity_max": 0.5871,
+     "ari_vs_seeded_min": 0.356,
+     "ari_vs_seeded_median": 0.46,
+     "ami_range": {
+      "label": [
+       0.0019,
+       0.0036
+      ],
+      "vowel": [
+       0.0438,
+       0.0667
+      ],
+      "following": [
+       0.0328,
+       0.0456
+      ],
+      "pair": [
+       0.0505,
+       0.0711
+      ],
+      "speaker": [
+       0.1721,
+       0.2113
+      ],
+      "word": [
+       0.0519,
+       0.0697
+      ],
+      "lemma": [
+       0.0494,
+       0.0698
+      ],
+      "site_phone": [
+       0.0313,
+       0.0522
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0015,
+      0.0124
+     ],
+     "speaker": [
+      0.182,
+      0.2021
+     ]
+    },
+    "seconds": 82
+   },
+   "2": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 11,
+     "modularity": 0.5741
+    },
+    "comparison": {
+     "label": 0.0021,
+     "vowel": 0.0397,
+     "following": 0.0282,
+     "pair": 0.0451,
+     "speaker": 0.1548,
+     "word": 0.0459,
+     "lemma": 0.0466,
+     "site_phone": 0.0304
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       2
+      ],
+      [
+       10,
+       4
+      ],
+      [
+       11,
+       9
+      ],
+      [
+       12,
+       5
+      ]
+     ],
+     "modularity_min": 0.5694,
+     "modularity_max": 0.59,
+     "ari_vs_seeded_min": 0.368,
+     "ari_vs_seeded_median": 0.491,
+     "ami_range": {
+      "label": [
+       0.0018,
+       0.0046
+      ],
+      "vowel": [
+       0.0343,
+       0.0657
+      ],
+      "following": [
+       0.026,
+       0.0412
+      ],
+      "pair": [
+       0.0403,
+       0.0689
+      ],
+      "speaker": [
+       0.1203,
+       0.1499
+      ],
+      "word": [
+       0.0428,
+       0.0713
+      ],
+      "lemma": [
+       0.0432,
+       0.0722
+      ],
+      "site_phone": [
+       0.0295,
+       0.0488
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0007,
+      0.0075
+     ],
+     "speaker": [
+      0.1527,
+      0.1701
+     ]
+    },
+    "seconds": 82
+   },
+   "3": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 11,
+     "modularity": 0.5967
+    },
+    "comparison": {
+     "label": 0.0032,
+     "vowel": 0.0695,
+     "following": 0.0344,
+     "pair": 0.0693,
+     "speaker": 0.1031,
+     "word": 0.072,
+     "lemma": 0.0721,
+     "site_phone": 0.0498
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       3
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       12,
+       5
+      ]
+     ],
+     "modularity_min": 0.5899,
+     "modularity_max": 0.6031,
+     "ari_vs_seeded_min": 0.492,
+     "ari_vs_seeded_median": 0.559,
+     "ami_range": {
+      "label": [
+       0.0025,
+       0.005
+      ],
+      "vowel": [
+       0.0587,
+       0.0819
+      ],
+      "following": [
+       0.0311,
+       0.0484
+      ],
+      "pair": [
+       0.0604,
+       0.0816
+      ],
+      "speaker": [
+       0.0931,
+       0.1081
+      ],
+      "word": [
+       0.0621,
+       0.0831
+      ],
+      "lemma": [
+       0.0627,
+       0.0828
+      ],
+      "site_phone": [
+       0.0433,
+       0.0579
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0013,
+      0.0107
+     ],
+     "speaker": [
+      0.1005,
+      0.1199
+     ]
+    },
+    "seconds": 75
+   },
+   "4": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 15,
+     "modularity": 0.6024
+    },
+    "comparison": {
+     "label": 0.0069,
+     "vowel": 0.1086,
+     "following": 0.0726,
+     "pair": 0.1228,
+     "speaker": 0.0597,
+     "word": 0.1144,
+     "lemma": 0.1138,
+     "site_phone": 0.0839
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       11,
+       1
+      ],
+      [
+       12,
+       2
+      ],
+      [
+       13,
+       4
+      ],
+      [
+       14,
+       13
+      ]
+     ],
+     "modularity_min": 0.5923,
+     "modularity_max": 0.6046,
+     "ari_vs_seeded_min": 0.437,
+     "ari_vs_seeded_median": 0.51,
+     "ami_range": {
+      "label": [
+       0.0028,
+       0.0076
+      ],
+      "vowel": [
+       0.0956,
+       0.1151
+      ],
+      "following": [
+       0.0544,
+       0.0693
+      ],
+      "pair": [
+       0.1015,
+       0.1195
+      ],
+      "speaker": [
+       0.0555,
+       0.0757
+      ],
+      "word": [
+       0.1009,
+       0.1168
+      ],
+      "lemma": [
+       0.1016,
+       0.1159
+      ],
+      "site_phone": [
+       0.0658,
+       0.0809
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0045,
+      0.0174
+     ],
+     "speaker": [
+      0.0629,
+      0.0778
+     ]
+    },
+    "seconds": 77
+   },
+   "5": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 15,
+     "modularity": 0.6261
+    },
+    "comparison": {
+     "label": 0.0106,
+     "vowel": 0.1285,
+     "following": 0.1292,
+     "pair": 0.1632,
+     "speaker": 0.0352,
+     "word": 0.1556,
+     "lemma": 0.154,
+     "site_phone": 0.1126
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       14,
+       3
+      ],
+      [
+       15,
+       9
+      ],
+      [
+       16,
+       8
+      ]
+     ],
+     "modularity_min": 0.616,
+     "modularity_max": 0.6325,
+     "ari_vs_seeded_min": 0.527,
+     "ari_vs_seeded_median": 0.646,
+     "ami_range": {
+      "label": [
+       0.009,
+       0.0157
+      ],
+      "vowel": [
+       0.1172,
+       0.1407
+      ],
+      "following": [
+       0.122,
+       0.1414
+      ],
+      "pair": [
+       0.1592,
+       0.1739
+      ],
+      "speaker": [
+       0.0333,
+       0.0438
+      ],
+      "word": [
+       0.1425,
+       0.1592
+      ],
+      "lemma": [
+       0.1391,
+       0.1572
+      ],
+      "site_phone": [
+       0.1112,
+       0.1248
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0073,
+      0.0253
+     ],
+     "speaker": [
+      0.0407,
+      0.0518
+     ]
+    },
+    "seconds": 76
+   },
+   "6": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 14,
+     "modularity": 0.6424
+    },
+    "comparison": {
+     "label": 0.013,
+     "vowel": 0.1457,
+     "following": 0.1028,
+     "pair": 0.1553,
+     "speaker": 0.0292,
+     "word": 0.1663,
+     "lemma": 0.1672,
+     "site_phone": 0.1052
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       11,
+       1
+      ],
+      [
+       12,
+       1
+      ],
+      [
+       13,
+       10
+      ],
+      [
+       14,
+       8
+      ]
+     ],
+     "modularity_min": 0.6385,
+     "modularity_max": 0.6537,
+     "ari_vs_seeded_min": 0.676,
+     "ari_vs_seeded_median": 0.75,
+     "ami_range": {
+      "label": [
+       0.0082,
+       0.0148
+      ],
+      "vowel": [
+       0.1124,
+       0.1473
+      ],
+      "following": [
+       0.0867,
+       0.1174
+      ],
+      "pair": [
+       0.1372,
+       0.1586
+      ],
+      "speaker": [
+       0.0263,
+       0.032
+      ],
+      "word": [
+       0.1443,
+       0.1672
+      ],
+      "lemma": [
+       0.1447,
+       0.1678
+      ],
+      "site_phone": [
+       0.0902,
+       0.1074
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0089,
+      0.0311
+     ],
+     "speaker": [
+      0.0341,
+      0.0448
+     ]
+    },
+    "seconds": 82
+   },
+   "7": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 16,
+     "modularity": 0.654
+    },
+    "comparison": {
+     "label": 0.0124,
+     "vowel": 0.117,
+     "following": 0.1146,
+     "pair": 0.1459,
+     "speaker": 0.0276,
+     "word": 0.1593,
+     "lemma": 0.1599,
+     "site_phone": 0.0974
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       13,
+       3
+      ],
+      [
+       14,
+       6
+      ],
+      [
+       15,
+       7
+      ],
+      [
+       16,
+       3
+      ],
+      [
+       17,
+       1
+      ]
+     ],
+     "modularity_min": 0.6518,
+     "modularity_max": 0.6603,
+     "ari_vs_seeded_min": 0.565,
+     "ari_vs_seeded_median": 0.682,
+     "ami_range": {
+      "label": [
+       0.0095,
+       0.02
+      ],
+      "vowel": [
+       0.1039,
+       0.1207
+      ],
+      "following": [
+       0.0853,
+       0.1221
+      ],
+      "pair": [
+       0.1246,
+       0.1474
+      ],
+      "speaker": [
+       0.0239,
+       0.0286
+      ],
+      "word": [
+       0.1416,
+       0.163
+      ],
+      "lemma": [
+       0.1424,
+       0.1627
+      ],
+      "site_phone": [
+       0.0767,
+       0.1023
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.009,
+      0.0304
+     ],
+     "speaker": [
+      0.0334,
+      0.0445
+     ]
+    },
+    "seconds": 78
+   },
+   "8": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 16,
+     "modularity": 0.6926
+    },
+    "comparison": {
+     "label": 0.0149,
+     "vowel": 0.1092,
+     "following": 0.0834,
+     "pair": 0.1223,
+     "speaker": 0.0255,
+     "word": 0.1389,
+     "lemma": 0.138,
+     "site_phone": 0.0827
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       13,
+       1
+      ],
+      [
+       14,
+       1
+      ],
+      [
+       15,
+       6
+      ],
+      [
+       16,
+       6
+      ],
+      [
+       17,
+       6
+      ]
+     ],
+     "modularity_min": 0.6902,
+     "modularity_max": 0.6983,
+     "ari_vs_seeded_min": 0.424,
+     "ari_vs_seeded_median": 0.545,
+     "ami_range": {
+      "label": [
+       0.0102,
+       0.0182
+      ],
+      "vowel": [
+       0.0891,
+       0.1197
+      ],
+      "following": [
+       0.0794,
+       0.1125
+      ],
+      "pair": [
+       0.1072,
+       0.1365
+      ],
+      "speaker": [
+       0.0235,
+       0.027
+      ],
+      "word": [
+       0.1228,
+       0.1539
+      ],
+      "lemma": [
+       0.124,
+       0.1527
+      ],
+      "site_phone": [
+       0.0716,
+       0.1009
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0101,
+      0.0314
+     ],
+     "speaker": [
+      0.0311,
+      0.0427
+     ]
+    },
+    "seconds": 84
+   },
+   "9": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 14,
+     "modularity": 0.6985
+    },
+    "comparison": {
+     "label": 0.0071,
+     "vowel": 0.08,
+     "following": 0.054,
+     "pair": 0.0889,
+     "speaker": 0.0302,
+     "word": 0.0955,
+     "lemma": 0.0953,
+     "site_phone": 0.0601
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       13,
+       5
+      ],
+      [
+       14,
+       8
+      ],
+      [
+       15,
+       6
+      ],
+      [
+       16,
+       1
+      ]
+     ],
+     "modularity_min": 0.6967,
+     "modularity_max": 0.7093,
+     "ari_vs_seeded_min": 0.526,
+     "ari_vs_seeded_median": 0.563,
+     "ami_range": {
+      "label": [
+       0.0067,
+       0.0118
+      ],
+      "vowel": [
+       0.0686,
+       0.1054
+      ],
+      "following": [
+       0.0503,
+       0.0695
+      ],
+      "pair": [
+       0.0823,
+       0.1068
+      ],
+      "speaker": [
+       0.0264,
+       0.0332
+      ],
+      "word": [
+       0.0842,
+       0.1188
+      ],
+      "lemma": [
+       0.0834,
+       0.1172
+      ],
+      "site_phone": [
+       0.0527,
+       0.0722
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0044,
+      0.0178
+     ],
+     "speaker": [
+      0.0348,
+      0.0446
+     ]
+    },
+    "seconds": 81
+   },
+   "10": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 12,
+     "modularity": 0.6846
+    },
+    "comparison": {
+     "label": 0.0069,
+     "vowel": 0.0553,
+     "following": 0.0356,
+     "pair": 0.0608,
+     "speaker": 0.0395,
+     "word": 0.0602,
+     "lemma": 0.0597,
+     "site_phone": 0.0426
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       11,
+       3
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       13,
+       6
+      ],
+      [
+       14,
+       3
+      ]
+     ],
+     "modularity_min": 0.6801,
+     "modularity_max": 0.6913,
+     "ari_vs_seeded_min": 0.461,
+     "ari_vs_seeded_median": 0.532,
+     "ami_range": {
+      "label": [
+       0.0041,
+       0.0064
+      ],
+      "vowel": [
+       0.0394,
+       0.0622
+      ],
+      "following": [
+       0.0234,
+       0.0366
+      ],
+      "pair": [
+       0.0466,
+       0.0657
+      ],
+      "speaker": [
+       0.036,
+       0.0533
+      ],
+      "word": [
+       0.0473,
+       0.0658
+      ],
+      "lemma": [
+       0.0475,
+       0.0648
+      ],
+      "site_phone": [
+       0.0305,
+       0.0491
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0037,
+      0.0146
+     ],
+     "speaker": [
+      0.0426,
+      0.0522
+     ]
+    },
+    "seconds": 79
+   },
+   "11": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 12,
+     "modularity": 0.7263
+    },
+    "comparison": {
+     "label": 0.0046,
+     "vowel": 0.0409,
+     "following": 0.0254,
+     "pair": 0.045,
+     "speaker": 0.0309,
+     "word": 0.0504,
+     "lemma": 0.0496,
+     "site_phone": 0.0303
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       6
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       12,
+       3
+      ],
+      [
+       13,
+       4
+      ]
+     ],
+     "modularity_min": 0.7229,
+     "modularity_max": 0.7332,
+     "ari_vs_seeded_min": 0.512,
+     "ari_vs_seeded_median": 0.56,
+     "ami_range": {
+      "label": [
+       0.0015,
+       0.0051
+      ],
+      "vowel": [
+       0.0183,
+       0.0404
+      ],
+      "following": [
+       0.0143,
+       0.0243
+      ],
+      "pair": [
+       0.0246,
+       0.0435
+      ],
+      "speaker": [
+       0.0241,
+       0.042
+      ],
+      "word": [
+       0.0281,
+       0.0492
+      ],
+      "lemma": [
+       0.0268,
+       0.0475
+      ],
+      "site_phone": [
+       0.0157,
+       0.0297
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.002,
+      0.0108
+     ],
+     "speaker": [
+      0.0343,
+      0.0441
+     ]
+    },
+    "seconds": 79
+   },
+   "12": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.7233
+    },
+    "comparison": {
+     "label": 0.0036,
+     "vowel": 0.0244,
+     "following": 0.0194,
+     "pair": 0.0307,
+     "speaker": 0.0282,
+     "word": 0.0384,
+     "lemma": 0.0375,
+     "site_phone": 0.0192
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       5
+      ],
+      [
+       10,
+       8
+      ],
+      [
+       11,
+       5
+      ]
+     ],
+     "modularity_min": 0.7174,
+     "modularity_max": 0.7274,
+     "ari_vs_seeded_min": 0.59,
+     "ari_vs_seeded_median": 0.685,
+     "ami_range": {
+      "label": [
+       0.0002,
+       0.0049
+      ],
+      "vowel": [
+       0.0081,
+       0.0307
+      ],
+      "following": [
+       0.0055,
+       0.0203
+      ],
+      "pair": [
+       0.0124,
+       0.036
+      ],
+      "speaker": [
+       0.0239,
+       0.0513
+      ],
+      "word": [
+       0.0252,
+       0.0451
+      ],
+      "lemma": [
+       0.0249,
+       0.0435
+      ],
+      "site_phone": [
+       0.0057,
+       0.0234
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0015,
+      0.0087
+     ],
+     "speaker": [
+      0.0303,
+      0.0398
+     ]
+    },
+    "seconds": 75
+   }
+  },
+  "hubert": {
+   "0": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 12,
+     "modularity": 0.5832
+    },
+    "comparison": {
+     "label": 0.0061,
+     "vowel": 0.0898,
+     "following": 0.0682,
+     "pair": 0.104,
+     "speaker": 0.229,
+     "word": 0.096,
+     "lemma": 0.096,
+     "site_phone": 0.076
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       1
+      ],
+      [
+       11,
+       9
+      ],
+      [
+       12,
+       8
+      ],
+      [
+       13,
+       2
+      ]
+     ],
+     "modularity_min": 0.5721,
+     "modularity_max": 0.5859,
+     "ari_vs_seeded_min": 0.366,
+     "ari_vs_seeded_median": 0.426,
+     "ami_range": {
+      "label": [
+       0.0039,
+       0.0064
+      ],
+      "vowel": [
+       0.077,
+       0.0993
+      ],
+      "following": [
+       0.0584,
+       0.0761
+      ],
+      "pair": [
+       0.0888,
+       0.1114
+      ],
+      "speaker": [
+       0.2026,
+       0.2497
+      ],
+      "word": [
+       0.0822,
+       0.1023
+      ],
+      "lemma": [
+       0.0825,
+       0.1008
+      ],
+      "site_phone": [
+       0.0643,
+       0.0833
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0021,
+      0.0165
+     ],
+     "speaker": [
+      0.2211,
+      0.252
+     ]
+    },
+    "seconds": 82
+   },
+   "1": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 11,
+     "modularity": 0.5616
+    },
+    "comparison": {
+     "label": 0.0042,
+     "vowel": 0.053,
+     "following": 0.0384,
+     "pair": 0.0602,
+     "speaker": 0.1812,
+     "word": 0.0622,
+     "lemma": 0.061,
+     "site_phone": 0.043
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       7
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       12,
+       1
+      ]
+     ],
+     "modularity_min": 0.5494,
+     "modularity_max": 0.5699,
+     "ari_vs_seeded_min": 0.383,
+     "ari_vs_seeded_median": 0.462,
+     "ami_range": {
+      "label": [
+       0.003,
+       0.0055
+      ],
+      "vowel": [
+       0.0383,
+       0.0688
+      ],
+      "following": [
+       0.0265,
+       0.0547
+      ],
+      "pair": [
+       0.0429,
+       0.0725
+      ],
+      "speaker": [
+       0.1628,
+       0.1967
+      ],
+      "word": [
+       0.0444,
+       0.0732
+      ],
+      "lemma": [
+       0.0436,
+       0.0718
+      ],
+      "site_phone": [
+       0.0242,
+       0.0528
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0017,
+      0.0118
+     ],
+     "speaker": [
+      0.1768,
+      0.2008
+     ]
+    },
+    "seconds": 82
+   },
+   "2": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.5495
+    },
+    "comparison": {
+     "label": 0.0029,
+     "vowel": 0.0418,
+     "following": 0.0314,
+     "pair": 0.0479,
+     "speaker": 0.1713,
+     "word": 0.0546,
+     "lemma": 0.0535,
+     "site_phone": 0.0325
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       2
+      ],
+      [
+       9,
+       9
+      ],
+      [
+       10,
+       9
+      ]
+     ],
+     "modularity_min": 0.5453,
+     "modularity_max": 0.5624,
+     "ari_vs_seeded_min": 0.291,
+     "ari_vs_seeded_median": 0.376,
+     "ami_range": {
+      "label": [
+       0.0034,
+       0.0061
+      ],
+      "vowel": [
+       0.0352,
+       0.0665
+      ],
+      "following": [
+       0.0222,
+       0.0434
+      ],
+      "pair": [
+       0.042,
+       0.0685
+      ],
+      "speaker": [
+       0.1423,
+       0.1825
+      ],
+      "word": [
+       0.0407,
+       0.0712
+      ],
+      "lemma": [
+       0.0413,
+       0.0697
+      ],
+      "site_phone": [
+       0.0306,
+       0.05
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0014,
+      0.0089
+     ],
+     "speaker": [
+      0.1692,
+      0.1871
+     ]
+    },
+    "seconds": 80
+   },
+   "3": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 9,
+     "modularity": 0.5795
+    },
+    "comparison": {
+     "label": 0.0029,
+     "vowel": 0.0517,
+     "following": 0.0366,
+     "pair": 0.0584,
+     "speaker": 0.0779,
+     "word": 0.0612,
+     "lemma": 0.0612,
+     "site_phone": 0.0489
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       5
+      ],
+      [
+       10,
+       10
+      ],
+      [
+       11,
+       4
+      ]
+     ],
+     "modularity_min": 0.5757,
+     "modularity_max": 0.593,
+     "ari_vs_seeded_min": 0.419,
+     "ari_vs_seeded_median": 0.478,
+     "ami_range": {
+      "label": [
+       0.0011,
+       0.0038
+      ],
+      "vowel": [
+       0.0363,
+       0.0593
+      ],
+      "following": [
+       0.0287,
+       0.0396
+      ],
+      "pair": [
+       0.0462,
+       0.065
+      ],
+      "speaker": [
+       0.0767,
+       0.0936
+      ],
+      "word": [
+       0.0476,
+       0.067
+      ],
+      "lemma": [
+       0.048,
+       0.067
+      ],
+      "site_phone": [
+       0.0367,
+       0.0503
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.001,
+      0.0098
+     ],
+     "speaker": [
+      0.0776,
+      0.0918
+     ]
+    },
+    "seconds": 76
+   },
+   "4": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.5934
+    },
+    "comparison": {
+     "label": 0.0059,
+     "vowel": 0.0585,
+     "following": 0.0442,
+     "pair": 0.07,
+     "speaker": 0.0564,
+     "word": 0.0655,
+     "lemma": 0.0652,
+     "site_phone": 0.0556
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       12
+      ],
+      [
+       10,
+       6
+      ],
+      [
+       11,
+       1
+      ]
+     ],
+     "modularity_min": 0.5856,
+     "modularity_max": 0.5955,
+     "ari_vs_seeded_min": 0.494,
+     "ari_vs_seeded_median": 0.565,
+     "ami_range": {
+      "label": [
+       0.0031,
+       0.0073
+      ],
+      "vowel": [
+       0.0499,
+       0.0667
+      ],
+      "following": [
+       0.039,
+       0.0595
+      ],
+      "pair": [
+       0.0623,
+       0.0838
+      ],
+      "speaker": [
+       0.0514,
+       0.0612
+      ],
+      "word": [
+       0.0602,
+       0.0824
+      ],
+      "lemma": [
+       0.061,
+       0.083
+      ],
+      "site_phone": [
+       0.0512,
+       0.063
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.003,
+      0.0141
+     ],
+     "speaker": [
+      0.0566,
+      0.0706
+     ]
+    },
+    "seconds": 80
+   },
+   "5": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 13,
+     "modularity": 0.6108
+    },
+    "comparison": {
+     "label": 0.0075,
+     "vowel": 0.1083,
+     "following": 0.076,
+     "pair": 0.1211,
+     "speaker": 0.0475,
+     "word": 0.1177,
+     "lemma": 0.1196,
+     "site_phone": 0.0911
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       11,
+       3
+      ],
+      [
+       12,
+       9
+      ],
+      [
+       13,
+       7
+      ],
+      [
+       14,
+       1
+      ]
+     ],
+     "modularity_min": 0.6058,
+     "modularity_max": 0.6204,
+     "ari_vs_seeded_min": 0.44,
+     "ari_vs_seeded_median": 0.532,
+     "ami_range": {
+      "label": [
+       0.0045,
+       0.0103
+      ],
+      "vowel": [
+       0.1013,
+       0.1239
+      ],
+      "following": [
+       0.0603,
+       0.0868
+      ],
+      "pair": [
+       0.1105,
+       0.1359
+      ],
+      "speaker": [
+       0.0432,
+       0.0491
+      ],
+      "word": [
+       0.1131,
+       0.1331
+      ],
+      "lemma": [
+       0.1156,
+       0.1343
+      ],
+      "site_phone": [
+       0.0796,
+       0.0979
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.004,
+      0.0188
+     ],
+     "speaker": [
+      0.0505,
+      0.0634
+     ]
+    },
+    "seconds": 82
+   },
+   "6": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 15,
+     "modularity": 0.6339
+    },
+    "comparison": {
+     "label": 0.0124,
+     "vowel": 0.1288,
+     "following": 0.1608,
+     "pair": 0.1893,
+     "speaker": 0.0432,
+     "word": 0.1579,
+     "lemma": 0.157,
+     "site_phone": 0.1344
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       13,
+       6
+      ],
+      [
+       14,
+       10
+      ],
+      [
+       15,
+       4
+      ]
+     ],
+     "modularity_min": 0.6239,
+     "modularity_max": 0.6366,
+     "ari_vs_seeded_min": 0.503,
+     "ari_vs_seeded_median": 0.555,
+     "ami_range": {
+      "label": [
+       0.0074,
+       0.0135
+      ],
+      "vowel": [
+       0.1101,
+       0.1436
+      ],
+      "following": [
+       0.1485,
+       0.1907
+      ],
+      "pair": [
+       0.1744,
+       0.2093
+      ],
+      "speaker": [
+       0.0389,
+       0.0456
+      ],
+      "word": [
+       0.1426,
+       0.1626
+      ],
+      "lemma": [
+       0.1412,
+       0.1614
+      ],
+      "site_phone": [
+       0.1213,
+       0.1543
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0084,
+      0.0266
+     ],
+     "speaker": [
+      0.0478,
+      0.0608
+     ]
+    },
+    "seconds": 83
+   },
+   "7": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 15,
+     "modularity": 0.6776
+    },
+    "comparison": {
+     "label": 0.0147,
+     "vowel": 0.1819,
+     "following": 0.2058,
+     "pair": 0.2501,
+     "speaker": 0.0385,
+     "word": 0.2241,
+     "lemma": 0.2192,
+     "site_phone": 0.1705
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       13,
+       2
+      ],
+      [
+       14,
+       8
+      ],
+      [
+       15,
+       8
+      ],
+      [
+       16,
+       2
+      ]
+     ],
+     "modularity_min": 0.6704,
+     "modularity_max": 0.6785,
+     "ari_vs_seeded_min": 0.621,
+     "ari_vs_seeded_median": 0.724,
+     "ami_range": {
+      "label": [
+       0.0107,
+       0.0167
+      ],
+      "vowel": [
+       0.166,
+       0.1956
+      ],
+      "following": [
+       0.1735,
+       0.2163
+      ],
+      "pair": [
+       0.2361,
+       0.2563
+      ],
+      "speaker": [
+       0.0342,
+       0.0388
+      ],
+      "word": [
+       0.213,
+       0.2321
+      ],
+      "lemma": [
+       0.208,
+       0.2267
+      ],
+      "site_phone": [
+       0.1618,
+       0.1814
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0101,
+      0.0375
+     ],
+     "speaker": [
+      0.0426,
+      0.0586
+     ]
+    },
+    "seconds": 77
+   },
+   "8": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 16,
+     "modularity": 0.6828
+    },
+    "comparison": {
+     "label": 0.02,
+     "vowel": 0.164,
+     "following": 0.2245,
+     "pair": 0.2471,
+     "speaker": 0.0348,
+     "word": 0.2424,
+     "lemma": 0.235,
+     "site_phone": 0.1727
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       15,
+       13
+      ],
+      [
+       16,
+       5
+      ],
+      [
+       17,
+       2
+      ]
+     ],
+     "modularity_min": 0.6775,
+     "modularity_max": 0.6841,
+     "ari_vs_seeded_min": 0.662,
+     "ari_vs_seeded_median": 0.727,
+     "ami_range": {
+      "label": [
+       0.0138,
+       0.0212
+      ],
+      "vowel": [
+       0.1536,
+       0.1743
+      ],
+      "following": [
+       0.1922,
+       0.2289
+      ],
+      "pair": [
+       0.2298,
+       0.2513
+      ],
+      "speaker": [
+       0.0323,
+       0.0358
+      ],
+      "word": [
+       0.2302,
+       0.2513
+      ],
+      "lemma": [
+       0.2236,
+       0.2432
+      ],
+      "site_phone": [
+       0.1551,
+       0.1752
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0139,
+      0.0432
+     ],
+     "speaker": [
+      0.0397,
+      0.0547
+     ]
+    },
+    "seconds": 75
+   },
+   "9": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 15,
+     "modularity": 0.6764
+    },
+    "comparison": {
+     "label": 0.0156,
+     "vowel": 0.1633,
+     "following": 0.2108,
+     "pair": 0.2339,
+     "speaker": 0.0326,
+     "word": 0.2519,
+     "lemma": 0.2531,
+     "site_phone": 0.165
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       15,
+       1
+      ],
+      [
+       16,
+       11
+      ],
+      [
+       17,
+       5
+      ],
+      [
+       18,
+       3
+      ]
+     ],
+     "modularity_min": 0.6656,
+     "modularity_max": 0.6761,
+     "ari_vs_seeded_min": 0.602,
+     "ari_vs_seeded_median": 0.715,
+     "ami_range": {
+      "label": [
+       0.0142,
+       0.024
+      ],
+      "vowel": [
+       0.1413,
+       0.1676
+      ],
+      "following": [
+       0.1996,
+       0.2336
+      ],
+      "pair": [
+       0.227,
+       0.2533
+      ],
+      "speaker": [
+       0.0318,
+       0.0347
+      ],
+      "word": [
+       0.2402,
+       0.2675
+      ],
+      "lemma": [
+       0.2391,
+       0.2622
+      ],
+      "site_phone": [
+       0.1579,
+       0.1786
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0129,
+      0.0391
+     ],
+     "speaker": [
+      0.0367,
+      0.0513
+     ]
+    },
+    "seconds": 79
+   },
+   "10": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 14,
+     "modularity": 0.6696
+    },
+    "comparison": {
+     "label": 0.0183,
+     "vowel": 0.1565,
+     "following": 0.2047,
+     "pair": 0.2297,
+     "speaker": 0.031,
+     "word": 0.2289,
+     "lemma": 0.2254,
+     "site_phone": 0.1741
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       14,
+       3
+      ],
+      [
+       15,
+       12
+      ],
+      [
+       16,
+       4
+      ],
+      [
+       17,
+       1
+      ]
+     ],
+     "modularity_min": 0.6633,
+     "modularity_max": 0.6746,
+     "ari_vs_seeded_min": 0.609,
+     "ari_vs_seeded_median": 0.688,
+     "ami_range": {
+      "label": [
+       0.0148,
+       0.0218
+      ],
+      "vowel": [
+       0.1548,
+       0.174
+      ],
+      "following": [
+       0.1847,
+       0.2256
+      ],
+      "pair": [
+       0.2249,
+       0.2457
+      ],
+      "speaker": [
+       0.0295,
+       0.036
+      ],
+      "word": [
+       0.2287,
+       0.2461
+      ],
+      "lemma": [
+       0.2265,
+       0.2465
+      ],
+      "site_phone": [
+       0.1649,
+       0.1817
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0141,
+      0.0412
+     ],
+     "speaker": [
+      0.0362,
+      0.048
+     ]
+    },
+    "seconds": 77
+   },
+   "11": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 15,
+     "modularity": 0.6533
+    },
+    "comparison": {
+     "label": 0.0211,
+     "vowel": 0.1921,
+     "following": 0.1252,
+     "pair": 0.2039,
+     "speaker": 0.0403,
+     "word": 0.1927,
+     "lemma": 0.1918,
+     "site_phone": 0.144
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       12,
+       1
+      ],
+      [
+       13,
+       7
+      ],
+      [
+       14,
+       7
+      ],
+      [
+       15,
+       4
+      ],
+      [
+       16,
+       1
+      ]
+     ],
+     "modularity_min": 0.6442,
+     "modularity_max": 0.6534,
+     "ari_vs_seeded_min": 0.504,
+     "ari_vs_seeded_median": 0.57,
+     "ami_range": {
+      "label": [
+       0.0121,
+       0.0204
+      ],
+      "vowel": [
+       0.1573,
+       0.1915
+      ],
+      "following": [
+       0.1004,
+       0.126
+      ],
+      "pair": [
+       0.1723,
+       0.2021
+      ],
+      "speaker": [
+       0.0351,
+       0.0421
+      ],
+      "word": [
+       0.1667,
+       0.1984
+      ],
+      "lemma": [
+       0.1661,
+       0.1977
+      ],
+      "site_phone": [
+       0.1195,
+       0.145
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0145,
+      0.0418
+     ],
+     "speaker": [
+      0.0453,
+      0.0569
+     ]
+    },
+    "seconds": 82
+   },
+   "12": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 16,
+     "modularity": 0.6892
+    },
+    "comparison": {
+     "label": 0.0127,
+     "vowel": 0.1005,
+     "following": 0.1036,
+     "pair": 0.1375,
+     "speaker": 0.0408,
+     "word": 0.128,
+     "lemma": 0.1293,
+     "site_phone": 0.1022
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       14,
+       6
+      ],
+      [
+       15,
+       5
+      ],
+      [
+       16,
+       5
+      ],
+      [
+       17,
+       3
+      ],
+      [
+       18,
+       1
+      ]
+     ],
+     "modularity_min": 0.6801,
+     "modularity_max": 0.6912,
+     "ari_vs_seeded_min": 0.615,
+     "ari_vs_seeded_median": 0.695,
+     "ami_range": {
+      "label": [
+       0.0069,
+       0.0146
+      ],
+      "vowel": [
+       0.0857,
+       0.1234
+      ],
+      "following": [
+       0.093,
+       0.1205
+      ],
+      "pair": [
+       0.1292,
+       0.154
+      ],
+      "speaker": [
+       0.0388,
+       0.0441
+      ],
+      "word": [
+       0.1155,
+       0.1426
+      ],
+      "lemma": [
+       0.1173,
+       0.1438
+      ],
+      "site_phone": [
+       0.0965,
+       0.1127
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.009,
+      0.0237
+     ],
+     "speaker": [
+      0.0462,
+      0.0586
+     ]
+    },
+    "seconds": 78
+   }
+  },
+  "wavlm": {
+   "0": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.5818
+    },
+    "comparison": {
+     "label": 0.006,
+     "vowel": 0.0642,
+     "following": 0.0493,
+     "pair": 0.0704,
+     "speaker": 0.2374,
+     "word": 0.0623,
+     "lemma": 0.0617,
+     "site_phone": 0.0542
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       10,
+       7
+      ],
+      [
+       11,
+       5
+      ],
+      [
+       12,
+       8
+      ]
+     ],
+     "modularity_min": 0.5761,
+     "modularity_max": 0.5965,
+     "ari_vs_seeded_min": 0.327,
+     "ari_vs_seeded_median": 0.402,
+     "ami_range": {
+      "label": [
+       0.0029,
+       0.0054
+      ],
+      "vowel": [
+       0.0517,
+       0.0827
+      ],
+      "following": [
+       0.0388,
+       0.0623
+      ],
+      "pair": [
+       0.0568,
+       0.0937
+      ],
+      "speaker": [
+       0.2246,
+       0.2457
+      ],
+      "word": [
+       0.0488,
+       0.084
+      ],
+      "lemma": [
+       0.0481,
+       0.0841
+      ],
+      "site_phone": [
+       0.0446,
+       0.0733
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0015,
+      0.0151
+     ],
+     "speaker": [
+      0.2303,
+      0.2575
+     ]
+    },
+    "seconds": 89
+   },
+   "1": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.5672
+    },
+    "comparison": {
+     "label": 0.0032,
+     "vowel": 0.0395,
+     "following": 0.0414,
+     "pair": 0.0533,
+     "speaker": 0.2,
+     "word": 0.0449,
+     "lemma": 0.0446,
+     "site_phone": 0.042
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       2
+      ],
+      [
+       10,
+       11
+      ],
+      [
+       11,
+       7
+      ]
+     ],
+     "modularity_min": 0.561,
+     "modularity_max": 0.5785,
+     "ari_vs_seeded_min": 0.408,
+     "ari_vs_seeded_median": 0.455,
+     "ami_range": {
+      "label": [
+       0.0018,
+       0.0044
+      ],
+      "vowel": [
+       0.0307,
+       0.0452
+      ],
+      "following": [
+       0.0342,
+       0.0549
+      ],
+      "pair": [
+       0.0427,
+       0.0594
+      ],
+      "speaker": [
+       0.2005,
+       0.2261
+      ],
+      "word": [
+       0.0371,
+       0.0496
+      ],
+      "lemma": [
+       0.0366,
+       0.0479
+      ],
+      "site_phone": [
+       0.0336,
+       0.0456
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0007,
+      0.0097
+     ],
+     "speaker": [
+      0.1963,
+      0.2169
+     ]
+    },
+    "seconds": 81
+   },
+   "2": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.5738
+    },
+    "comparison": {
+     "label": 0.0038,
+     "vowel": 0.0498,
+     "following": 0.0379,
+     "pair": 0.0588,
+     "speaker": 0.1283,
+     "word": 0.0534,
+     "lemma": 0.0536,
+     "site_phone": 0.0466
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       9,
+       7
+      ],
+      [
+       10,
+       9
+      ],
+      [
+       11,
+       4
+      ]
+     ],
+     "modularity_min": 0.5565,
+     "modularity_max": 0.5767,
+     "ari_vs_seeded_min": 0.422,
+     "ari_vs_seeded_median": 0.499,
+     "ami_range": {
+      "label": [
+       0.0029,
+       0.0058
+      ],
+      "vowel": [
+       0.0371,
+       0.054
+      ],
+      "following": [
+       0.0283,
+       0.0394
+      ],
+      "pair": [
+       0.0461,
+       0.0614
+      ],
+      "speaker": [
+       0.0947,
+       0.1357
+      ],
+      "word": [
+       0.0409,
+       0.0588
+      ],
+      "lemma": [
+       0.0411,
+       0.0592
+      ],
+      "site_phone": [
+       0.0387,
+       0.0483
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0015,
+      0.0099
+     ],
+     "speaker": [
+      0.1245,
+      0.1445
+     ]
+    },
+    "seconds": 76
+   },
+   "3": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 7,
+     "modularity": 0.6043
+    },
+    "comparison": {
+     "label": 0.003,
+     "vowel": 0.0627,
+     "following": 0.0372,
+     "pair": 0.0639,
+     "speaker": 0.0562,
+     "word": 0.065,
+     "lemma": 0.0664,
+     "site_phone": 0.0528
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       7,
+       5
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       9,
+       5
+      ]
+     ],
+     "modularity_min": 0.5822,
+     "modularity_max": 0.6031,
+     "ari_vs_seeded_min": 0.587,
+     "ari_vs_seeded_median": 0.708,
+     "ami_range": {
+      "label": [
+       0.0018,
+       0.0032
+      ],
+      "vowel": [
+       0.0539,
+       0.0638
+      ],
+      "following": [
+       0.0322,
+       0.043
+      ],
+      "pair": [
+       0.0556,
+       0.069
+      ],
+      "speaker": [
+       0.052,
+       0.0691
+      ],
+      "word": [
+       0.0574,
+       0.0685
+      ],
+      "lemma": [
+       0.0583,
+       0.0697
+      ],
+      "site_phone": [
+       0.0475,
+       0.0554
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.001,
+      0.0093
+     ],
+     "speaker": [
+      0.0553,
+      0.0681
+     ]
+    },
+    "seconds": 73
+   },
+   "4": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 10,
+     "modularity": 0.5804
+    },
+    "comparison": {
+     "label": 0.0032,
+     "vowel": 0.0653,
+     "following": 0.0621,
+     "pair": 0.0828,
+     "speaker": 0.0489,
+     "word": 0.0756,
+     "lemma": 0.0765,
+     "site_phone": 0.0638
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       8,
+       1
+      ],
+      [
+       9,
+       11
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       11,
+       3
+      ]
+     ],
+     "modularity_min": 0.5746,
+     "modularity_max": 0.5952,
+     "ari_vs_seeded_min": 0.445,
+     "ari_vs_seeded_median": 0.473,
+     "ami_range": {
+      "label": [
+       0.0018,
+       0.0042
+      ],
+      "vowel": [
+       0.0498,
+       0.068
+      ],
+      "following": [
+       0.0443,
+       0.0565
+      ],
+      "pair": [
+       0.0645,
+       0.081
+      ],
+      "speaker": [
+       0.0479,
+       0.0553
+      ],
+      "word": [
+       0.0621,
+       0.0758
+      ],
+      "lemma": [
+       0.063,
+       0.0762
+      ],
+      "site_phone": [
+       0.0507,
+       0.0631
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0012,
+      0.0101
+     ],
+     "speaker": [
+      0.0514,
+      0.0612
+     ]
+    },
+    "seconds": 80
+   },
+   "5": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 13,
+     "modularity": 0.5733
+    },
+    "comparison": {
+     "label": 0.012,
+     "vowel": 0.1308,
+     "following": 0.0897,
+     "pair": 0.1426,
+     "speaker": 0.0409,
+     "word": 0.1303,
+     "lemma": 0.13,
+     "site_phone": 0.1017
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       11,
+       4
+      ],
+      [
+       12,
+       7
+      ],
+      [
+       13,
+       8
+      ],
+      [
+       15,
+       1
+      ]
+     ],
+     "modularity_min": 0.5683,
+     "modularity_max": 0.5797,
+     "ari_vs_seeded_min": 0.395,
+     "ari_vs_seeded_median": 0.468,
+     "ami_range": {
+      "label": [
+       0.008,
+       0.0135
+      ],
+      "vowel": [
+       0.1116,
+       0.1557
+      ],
+      "following": [
+       0.086,
+       0.1186
+      ],
+      "pair": [
+       0.1355,
+       0.167
+      ],
+      "speaker": [
+       0.0389,
+       0.0468
+      ],
+      "word": [
+       0.1136,
+       0.1506
+      ],
+      "lemma": [
+       0.1139,
+       0.1502
+      ],
+      "site_phone": [
+       0.097,
+       0.1197
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0083,
+      0.0261
+     ],
+     "speaker": [
+      0.0449,
+      0.0557
+     ]
+    },
+    "seconds": 81
+   },
+   "6": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 14,
+     "modularity": 0.6194
+    },
+    "comparison": {
+     "label": 0.0123,
+     "vowel": 0.1793,
+     "following": 0.1114,
+     "pair": 0.1896,
+     "speaker": 0.0318,
+     "word": 0.1854,
+     "lemma": 0.1859,
+     "site_phone": 0.124
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       11,
+       2
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       13,
+       9
+      ],
+      [
+       14,
+       5
+      ]
+     ],
+     "modularity_min": 0.6138,
+     "modularity_max": 0.6217,
+     "ari_vs_seeded_min": 0.538,
+     "ari_vs_seeded_median": 0.588,
+     "ami_range": {
+      "label": [
+       0.0094,
+       0.0125
+      ],
+      "vowel": [
+       0.1696,
+       0.1942
+      ],
+      "following": [
+       0.0931,
+       0.1309
+      ],
+      "pair": [
+       0.1761,
+       0.207
+      ],
+      "speaker": [
+       0.0256,
+       0.0323
+      ],
+      "word": [
+       0.1689,
+       0.1933
+      ],
+      "lemma": [
+       0.1704,
+       0.1933
+      ],
+      "site_phone": [
+       0.1138,
+       0.1417
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.007,
+      0.029
+     ],
+     "speaker": [
+      0.037,
+      0.0491
+     ]
+    },
+    "seconds": 76
+   },
+   "7": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 15,
+     "modularity": 0.6765
+    },
+    "comparison": {
+     "label": 0.0174,
+     "vowel": 0.222,
+     "following": 0.103,
+     "pair": 0.2158,
+     "speaker": 0.0264,
+     "word": 0.2251,
+     "lemma": 0.2238,
+     "site_phone": 0.1338
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       13,
+       1
+      ],
+      [
+       14,
+       8
+      ],
+      [
+       15,
+       8
+      ],
+      [
+       16,
+       2
+      ],
+      [
+       17,
+       1
+      ]
+     ],
+     "modularity_min": 0.6722,
+     "modularity_max": 0.6791,
+     "ari_vs_seeded_min": 0.642,
+     "ari_vs_seeded_median": 0.732,
+     "ami_range": {
+      "label": [
+       0.0163,
+       0.0243
+      ],
+      "vowel": [
+       0.2027,
+       0.2414
+      ],
+      "following": [
+       0.1047,
+       0.1322
+      ],
+      "pair": [
+       0.2074,
+       0.2389
+      ],
+      "speaker": [
+       0.024,
+       0.0278
+      ],
+      "word": [
+       0.2167,
+       0.2432
+      ],
+      "lemma": [
+       0.217,
+       0.242
+      ],
+      "site_phone": [
+       0.1323,
+       0.1539
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0129,
+      0.0402
+     ],
+     "speaker": [
+      0.0321,
+      0.0435
+     ]
+    },
+    "seconds": 82
+   },
+   "8": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 18,
+     "modularity": 0.7059
+    },
+    "comparison": {
+     "label": 0.0357,
+     "vowel": 0.2425,
+     "following": 0.1411,
+     "pair": 0.2524,
+     "speaker": 0.0253,
+     "word": 0.2779,
+     "lemma": 0.278,
+     "site_phone": 0.1676
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       16,
+       3
+      ],
+      [
+       17,
+       9
+      ],
+      [
+       18,
+       6
+      ],
+      [
+       19,
+       2
+      ]
+     ],
+     "modularity_min": 0.7082,
+     "modularity_max": 0.7153,
+     "ari_vs_seeded_min": 0.65,
+     "ari_vs_seeded_median": 0.706,
+     "ami_range": {
+      "label": [
+       0.0278,
+       0.0363
+      ],
+      "vowel": [
+       0.2463,
+       0.2692
+      ],
+      "following": [
+       0.1214,
+       0.1616
+      ],
+      "pair": [
+       0.2478,
+       0.2736
+      ],
+      "speaker": [
+       0.0236,
+       0.0276
+      ],
+      "word": [
+       0.2737,
+       0.289
+      ],
+      "lemma": [
+       0.2738,
+       0.2908
+      ],
+      "site_phone": [
+       0.163,
+       0.186
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0254,
+      0.0678
+     ],
+     "speaker": [
+      0.0316,
+      0.0458
+     ]
+    },
+    "seconds": 79
+   },
+   "9": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 21,
+     "modularity": 0.7091
+    },
+    "comparison": {
+     "label": 0.0376,
+     "vowel": 0.2565,
+     "following": 0.1236,
+     "pair": 0.2501,
+     "speaker": 0.0238,
+     "word": 0.296,
+     "lemma": 0.2991,
+     "site_phone": 0.165
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       18,
+       2
+      ],
+      [
+       19,
+       7
+      ],
+      [
+       20,
+       9
+      ],
+      [
+       22,
+       2
+      ]
+     ],
+     "modularity_min": 0.7034,
+     "modularity_max": 0.7106,
+     "ari_vs_seeded_min": 0.711,
+     "ari_vs_seeded_median": 0.751,
+     "ami_range": {
+      "label": [
+       0.0279,
+       0.044
+      ],
+      "vowel": [
+       0.2511,
+       0.2658
+      ],
+      "following": [
+       0.1148,
+       0.1461
+      ],
+      "pair": [
+       0.247,
+       0.2658
+      ],
+      "speaker": [
+       0.02,
+       0.0238
+      ],
+      "word": [
+       0.291,
+       0.3067
+      ],
+      "lemma": [
+       0.2935,
+       0.3097
+      ],
+      "site_phone": [
+       0.1573,
+       0.1761
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0296,
+      0.0687
+     ],
+     "speaker": [
+      0.0308,
+      0.0457
+     ]
+    },
+    "seconds": 77
+   },
+   "10": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 20,
+     "modularity": 0.6903
+    },
+    "comparison": {
+     "label": 0.034,
+     "vowel": 0.2478,
+     "following": 0.1317,
+     "pair": 0.2477,
+     "speaker": 0.0268,
+     "word": 0.2892,
+     "lemma": 0.2927,
+     "site_phone": 0.168
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       16,
+       1
+      ],
+      [
+       17,
+       4
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       19,
+       4
+      ],
+      [
+       20,
+       5
+      ],
+      [
+       21,
+       1
+      ]
+     ],
+     "modularity_min": 0.6819,
+     "modularity_max": 0.6915,
+     "ari_vs_seeded_min": 0.63,
+     "ari_vs_seeded_median": 0.702,
+     "ami_range": {
+      "label": [
+       0.0297,
+       0.0427
+      ],
+      "vowel": [
+       0.2315,
+       0.2561
+      ],
+      "following": [
+       0.1145,
+       0.1362
+      ],
+      "pair": [
+       0.234,
+       0.2468
+      ],
+      "speaker": [
+       0.0239,
+       0.0272
+      ],
+      "word": [
+       0.2712,
+       0.2916
+      ],
+      "lemma": [
+       0.274,
+       0.2943
+      ],
+      "site_phone": [
+       0.1526,
+       0.1654
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0259,
+      0.0674
+     ],
+     "speaker": [
+      0.034,
+      0.0478
+     ]
+    },
+    "seconds": 75
+   },
+   "11": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 17,
+     "modularity": 0.7208
+    },
+    "comparison": {
+     "label": 0.0351,
+     "vowel": 0.2503,
+     "following": 0.1306,
+     "pair": 0.248,
+     "speaker": 0.0255,
+     "word": 0.2702,
+     "lemma": 0.2717,
+     "site_phone": 0.1774
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       17,
+       14
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       19,
+       1
+      ]
+     ],
+     "modularity_min": 0.7169,
+     "modularity_max": 0.7243,
+     "ari_vs_seeded_min": 0.688,
+     "ari_vs_seeded_median": 0.784,
+     "ami_range": {
+      "label": [
+       0.0248,
+       0.0458
+      ],
+      "vowel": [
+       0.248,
+       0.2589
+      ],
+      "following": [
+       0.1268,
+       0.143
+      ],
+      "pair": [
+       0.2444,
+       0.2599
+      ],
+      "speaker": [
+       0.0245,
+       0.0267
+      ],
+      "word": [
+       0.2662,
+       0.2818
+      ],
+      "lemma": [
+       0.2664,
+       0.2851
+      ],
+      "site_phone": [
+       0.1682,
+       0.1835
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0264,
+      0.0631
+     ],
+     "speaker": [
+      0.0324,
+      0.0441
+     ]
+    },
+    "seconds": 81
+   },
+   "12": {
+    "run": {
+     "seed": 20261030,
+     "n_communities": 24,
+     "modularity": 0.7648
+    },
+    "comparison": {
+     "label": 0.0331,
+     "vowel": 0.2795,
+     "following": 0.0994,
+     "pair": 0.2465,
+     "speaker": 0.0232,
+     "word": 0.2809,
+     "lemma": 0.2855,
+     "site_phone": 0.173
+    },
+    "stability": {
+     "seeds": "1-20",
+     "n_communities": [
+      [
+       22,
+       3
+      ],
+      [
+       23,
+       8
+      ],
+      [
+       24,
+       6
+      ],
+      [
+       25,
+       3
+      ]
+     ],
+     "modularity_min": 0.7584,
+     "modularity_max": 0.7657,
+     "ari_vs_seeded_min": 0.663,
+     "ari_vs_seeded_median": 0.748,
+     "ami_range": {
+      "label": [
+       0.0231,
+       0.035
+      ],
+      "vowel": [
+       0.2604,
+       0.2799
+      ],
+      "following": [
+       0.0908,
+       0.1048
+      ],
+      "pair": [
+       0.2355,
+       0.2507
+      ],
+      "speaker": [
+       0.0217,
+       0.0257
+      ],
+      "word": [
+       0.2707,
+       0.2839
+      ],
+      "lemma": [
+       0.2746,
+       0.2878
+      ],
+      "site_phone": [
+       0.1553,
+       0.1735
+      ]
+     }
+    },
+    "ami_word_resampled_95": {
+     "label": [
+      0.0234,
+      0.0614
+     ],
+     "speaker": [
+      0.0316,
+      0.0456
+     ]
+    },
+    "seconds": 77
+   }
+  }
+ },
+ "mfcc": {
+  "run": {
+   "seed": 20261030,
+   "n_communities": 10,
+   "modularity": 0.5802
+  },
+  "comparison": {
+   "label": 0.0072,
+   "vowel": 0.1416,
+   "following": 0.1038,
+   "pair": 0.1595,
+   "speaker": 0.1256,
+   "word": 0.1425,
+   "lemma": 0.1384,
+   "site_phone": 0.0926
+  },
+  "stability": {
+   "seeds": "1-20",
+   "n_communities": [
+    [
+     9,
+     5
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     11,
+     9
+    ],
+    [
+     12,
+     2
+    ]
+   ],
+   "modularity_min": 0.5653,
+   "modularity_max": 0.5812,
+   "ari_vs_seeded_min": 0.403,
+   "ari_vs_seeded_median": 0.465,
+   "ami_range": {
+    "label": [
+     0.0037,
+     0.0085
+    ],
+    "vowel": [
+     0.1174,
+     0.1386
+    ],
+    "following": [
+     0.0798,
+     0.1278
+    ],
+    "pair": [
+     0.1355,
+     0.1711
+    ],
+    "speaker": [
+     0.1185,
+     0.1436
+    ],
+    "word": [
+     0.1254,
+     0.1475
+    ],
+    "lemma": [
+     0.1223,
+     0.1442
+    ],
+    "site_phone": [
+     0.0775,
+     0.1021
+    ]
+   }
+  },
+  "ami_word_resampled_95": {
+   "label": [
+    0.003,
+    0.023
+   ],
+   "speaker": [
+    0.114,
+    0.1522
+   ]
+  }
+ }
+}
