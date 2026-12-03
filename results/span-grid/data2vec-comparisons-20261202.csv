@@ -1,0 +1,33 @@
+comparison,per,a,b,gap,ci_lo,ci_hi,call
+D-WJ,r,data2vec_r,wavjepa_r,0.064081,0.040938,0.087198,reported
+D-MFCC,r,data2vec_r,mfcc_r,0.078224,0.040085,0.122926,reported
+D-LS,r,data2vec_r,wav2vec2_r,-0.009036,-0.026253,0.010937,reported
+D-LS,r,data2vec_r,hubert_r,-0.010156,-0.028687,0.009009,reported
+D-LS,r,data2vec_r,wavlm_r,-0.044539,-0.061731,-0.027824,reported
+D-WJ,vr,data2vec_vr,wavjepa_vr,0.036004,0.018005,0.064562,reported
+D-MFCC,vr,data2vec_vr,mfcc_vr,0.061376,0.037726,0.101018,reported
+D-LS,vr,data2vec_vr,wav2vec2_vr,-0.025844,-0.040468,-0.001733,reported
+D-LS,vr,data2vec_vr,hubert_vr,-0.019763,-0.038214,0.001806,reported
+D-LS,vr,data2vec_vr,wavlm_vr,-0.047044,-0.068633,-0.021916,reported
+D-WJ,rv,data2vec_rv,wavjepa_rv,0.058059,0.037623,0.077977,reported
+D-MFCC,rv,data2vec_rv,mfcc_rv,0.080618,0.045955,0.120567,reported
+D-LS,rv,data2vec_rv,wav2vec2_rv,-0.011302,-0.027833,0.009565,reported
+D-LS,rv,data2vec_rv,hubert_rv,-0.000969,-0.023207,0.018477,reported
+D-LS,rv,data2vec_rv,wavlm_rv,-0.048613,-0.068827,-0.027195,reported
+D-WJ,vrv,data2vec_vrv,wavjepa_vrv,0.046001,0.020248,0.069455,reported
+D-MFCC,vrv,data2vec_vrv,mfcc_vrv,0.052556,0.023954,0.084970,reported
+D-LS,vrv,data2vec_vrv,wav2vec2_vrv,-0.028547,-0.048442,-0.006502,reported
+D-LS,vrv,data2vec_vrv,hubert_vrv,-0.019765,-0.043580,0.003060,reported
+D-LS,vrv,data2vec_vrv,wavlm_vrv,-0.047230,-0.072810,-0.025487,reported
+RAW,r,data2vec_raw_r,data2vec_r,-0.044948,-0.066182,-0.027563,reported
+RAW,vr,data2vec_raw_vr,data2vec_vr,-0.029367,-0.050745,-0.013778,reported
+RAW,rv,data2vec_raw_rv,data2vec_rv,-0.046321,-0.066733,-0.025692,reported
+RAW,vrv,data2vec_raw_vrv,data2vec_vrv,-0.031520,-0.051241,-0.011930,reported
+C6,data2vec,data2vec_r,,12.000000,8.000000,12.000000,best layer; no threshold
+C6,data2vec,data2vec_vr,,7.000000,3.000000,12.000000,best layer; no threshold
+C6,data2vec,data2vec_rv,,11.000000,7.000000,11.000000,best layer; no threshold
+C6,data2vec,data2vec_vrv,,8.000000,5.000000,11.000000,best layer; no threshold
+C6-raw,data2vec_raw,data2vec_raw_r,,11.000000,1.000000,11.000000,best layer; no threshold
+C6-raw,data2vec_raw,data2vec_raw_vr,,8.000000,1.000000,10.000000,best layer; no threshold
+C6-raw,data2vec_raw,data2vec_raw_rv,,8.000000,1.000000,11.000000,best layer; no threshold
+C6-raw,data2vec_raw,data2vec_raw_vrv,,1.000000,1.000000,9.000000,best layer; no threshold
