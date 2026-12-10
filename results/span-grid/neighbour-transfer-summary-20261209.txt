@@ -1,0 +1,33 @@
+Neighbouring words alone, trained on the transfer probe's stops and scored on the flaps (EXPLORATORY: not registered, nothing called)
+Run 20261209. Training: the 040 stop set, 2,246 stops (1,011 /d/). Test: the span grid's 10,334 flaps (2,513 /d/), in the transfer probe's 25 cells. No audio.
+
+code commit       82c9377727ca6fcb7fd37114736a931d22d6fd33
+seeds             folds 20260926, subsample 20260926, control 20260927, bootstrap 20260928, control_null 20260929
+probe fits        100, 0 did not converge (none refit)
+
+1. In-sample lookup accuracy on the stops (each key's majority label, no split)
+    always /t/        0.5499
+    next              0.7297
+    prev              0.7974
+    both              0.9408
+    own               0.9987
+
+2. Stops -> flaps, out of fold (balanced accuracy, 95% word-type bootstrap interval)
+    features predictor      all             95% CI
+    next     probe       0.5357  [0.4827, 0.5845]
+    next     lookup      0.5339  [0.4901, 0.5754]
+    prev     probe       0.5897  [0.5219, 0.6452]
+    prev     lookup      0.5827  [0.5170, 0.6347]
+    both     probe       0.5616  [0.5005, 0.6134]
+    both     lookup      0.5586  [0.5204, 0.5908]
+    own      probe       0.4809  [0.3996, 0.5536]
+    own      lookup      0.4956  [0.4538, 0.5336]
+
+For comparison: the flap-trained probe on both neighbours scores 0.5748 (measure_neighbour_lookup, 20261206).
+
+Tripwire: the stop's own word on the flaps scores 0.4809 [0.3996, 0.5536], interval includes 0.5.
+
+Exploratory reading (rule fixed in this script's docstring before any score was computed)
+    probe on both neighbours, stops -> flaps: 0.5616 [0.5005, 0.6134] -> carries over
+
+Nothing here is called: not registered (exploratory, 2026-12-09).
