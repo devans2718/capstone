@@ -1,0 +1,29 @@
+{
+  "checkpoint_revision": "6be4a50",
+  "code_commit": "7555c2672a01ef92a64c8f5350633594168a270f",
+  "context_ms": 200.0,
+  "encoders": [
+    "sound_alikes_wav2vec2_r",
+    "sound_alikes_hubert_r",
+    "sound_alikes_wavlm_r",
+    "sound_alikes_wavjepa_r",
+    "sound_alikes_mfcc_r",
+    "sound_alikes_wav2vec2_ctx",
+    "sound_alikes_hubert_ctx",
+    "sound_alikes_wavlm_ctx",
+    "sound_alikes_wavjepa_ctx",
+    "sound_alikes_mfcc_ctx"
+  ],
+  "inventory_hash": "b378c303ca908f291da1720ec2ba11fa9a7dd1b07f8c63e6451de1d835e51162",
+  "n_sites_scored": 1951,
+  "run_id": "sound-alikes-20261212",
+  "seeds": {
+    "bootstrap": 20260928,
+    "control": 20260927,
+    "control_null": 20260929,
+    "folds": 20260926,
+    "subsample": 20260926
+  },
+  "split_scheme": "sound-alike group and speaker fold held out",
+  "synthetic": false
+}
