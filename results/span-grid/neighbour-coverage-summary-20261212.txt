@@ -1,0 +1,30 @@
+How much of the flap's neighbouring words the encoder hears (EXPLORATORY: not registered, no probe scored, nothing called)
+Run 20261212. The span grid's 10,334 sites. Excerpt: the flap and 200 ms on each side.
+
+code commit       dffbb86a20591fa34791bc3fc8a4b811de789688
+
+1. Share of each neighbouring word inside the excerpt (pauses left out of the shares)
+    neighbour  flap position        n   pauses    none    part    full   median
+    preceding  all              8,980    0.131   0.326   0.531   0.143     0.24
+    preceding  word-final       5,473    0.149   0.272   0.629   0.099     0.26
+    preceding  word-medial      2,591    0.133   0.555   0.391   0.054     0.00
+    preceding  word-initial       916    0.003   0.000   0.342   0.658     1.00
+    following  all              9,519    0.079   0.039   0.426   0.535     1.00
+    following  word-final       6,333    0.015   0.000   0.270   0.730     1.00
+    following  word-medial      2,351    0.213   0.137   0.741   0.122     0.36
+    following  word-initial       835    0.091   0.063   0.726   0.211     0.55
+
+2. The flap's own word, wholly inside the excerpt
+    all             10,334   0.643
+    word-final       6,428   0.734
+    word-medial      2,987   0.364
+    word-initial       919   0.908
+
+3. Durations, ms
+                                             n    p10    p25    p50    p75    p90
+    every word in the corpus           283,660     82    129    205    318    450
+    preceding word                       8,980     65    108    169    257    368
+    following word                       9,519     57     93    156    263    398
+    the flap's own word                 10,334     91    139    207    324    480
+    the own word, before the flap       10,334     38    103    157    228    322
+    the flap                            10,334     18     22     27     31     38
