@@ -2,8 +2,8 @@
 
 **Do speech models hear through neutralization?** PhonoProbe compares what
 self-supervised speech models represent about speech, on one hard case. It probes
-frozen encoders (WavJEPA and wav2vec2-base, against an MFCC baseline) for the
-underlying /t/ or /d/ in American English flaps from the Buckeye Corpus. It also
+frozen encoders (WavJEPA, wav2vec2-base, HuBERT base and WavLM base, against an MFCC
+baseline) for the underlying /t/ or /d/ in American English flaps from the Buckeye Corpus. It also
 keeps the study itself in a knowledge graph that can be asked questions in plain
 English.
 
@@ -33,8 +33,16 @@ grammars of under-documented languages.
 
 ## What was found
 
+**In short:** the three encoders pre-trained on LibriSpeech score 0.61 to 0.66, above
+MFCC. WavJEPA does not beat MFCC. The label can be read from the speech around the
+flap. Heard alone, the flap itself scores about 0.53, barely above chance and no
+better than MFCC. The speech around it includes the neighbouring words, which the
+split does not hold out, so the score may come in part from word combinations
+rather than from the contrast.
+
 Results have different standing here, and each is labelled with its own: two
-registered studies, then exploratory analyses that were not registered.
+registered studies, later designs registered one by one, then exploratory analyses
+that were not registered.
 
 All of them work on flap sites from the Buckeye Corpus and ask whether a
 representation separates underlying /t/ from /d/. The score is balanced accuracy
@@ -67,12 +75,12 @@ trained: `experiments/pilot-flapping/README.md`. Report:
   38 of 40 /t/ and all 34 judged /d/ sites (6 can't tell). Report:
   `results/flapping/audit-20260928.txt`.
 
-### The span grid: registered, pooled design only
+### The span grid: registered, pooled design
 
 The follow-up asks where the cue sits, and adds wav2vec2-base. Registered before
 any span was probed, in `experiments/span-grid/README.md`, with departures dated in
 its §8.
-It gates nothing, and it is the study's registered stopping point. Results:
+It gates nothing. This section is its first run, 2026-10-29. Results:
 `results/span-grid/`, on 10,334 sites (the pilot's 10,389 eligible sites less 55
 registered exclusions).
 
@@ -118,6 +126,77 @@ before anything else was read, and did. Every control-task p is above 0.05
 of the full scores, and all 5,650 fits converged. No multiple-comparison
 correction is registered, and 29 gaps are called.
 
+### The later designs: registered one by one
+
+Each has a dated entry in the span grid's §8, written before its own scores were
+read. Same sites, splits, probes and rule as the span grid, unless noted. Scores
+are at the best layer.
+
+**HuBERT and WavLM** (E1, E2; `conv-encoders-*`), on the pooled design:
+
+| Span | HuBERT base (layer) | WavLM base (layer) |
+|---|---|---|
+| ɾ | 0.617 [0.578, 0.656] (11) | 0.652 [0.617, 0.686] (12) |
+| Vɾ | 0.611 [0.569, 0.652] (8) | 0.638 [0.594, 0.684] (10) |
+| ɾV | 0.611 [0.573, 0.651] (11) | 0.659 [0.618, 0.699] (11) |
+| VɾV | 0.617 [0.579, 0.653] (10) | 0.644 [0.603, 0.686] (10) |
+
+Both are ahead of WavJEPA (+0.056 to +0.109) and of MFCC (+0.072 to +0.129) on
+every span, all called as effects. So the three encoders pre-trained on LibriSpeech
+beat MFCC, and WavJEPA, pre-trained on AudioSet, does not.
+
+**Where the signal comes from.** The registered calls here are for wav2vec2-base,
+with WavJEPA and MFCC included where named. HuBERT and WavLM are reported, not
+called.
+
+- **The cropped design** (C2–C7; `cropped-*`): the encoder is given only the span.
+  Every encoder then scores 0.528 to 0.561, level with MFCC (0.533 to 0.542), and
+  no gap over MFCC is called. Hearing the whole excerpt is worth +0.065 to +0.085 to
+  wav2vec2-base (effect on all four spans) and nothing measurable to WavJEPA.
+- **Context only** (K1–K3; `context-*`): the excerpt's frames outside the flap. The
+  label is read without the flap's frames (wav2vec2-base 0.599, effect), and the
+  flap's frames add nothing measurable (+0.018 [−0.002, +0.035]).
+- **The flap masked** (M1, M2; `masked-*`): the flap replaced by noise, so no frame
+  hears it. The context still carries the label (wav2vec2-base 0.640, effect), and
+  putting the flap back adds nothing measurable (+0.003 [−0.009, +0.016]).
+- **Transfer** (X1, X2; `transfer-*`): a probe trained on clear, unflapped stops and
+  tested on the flaps. wav2vec2-base scores 0.577 from the stop alone and 0.614 with
+  the preceding stretch, both effects.
+
+**Re-scores of the span grid's predictions**, wav2vec2-base on ɾ:
+
+- **Position in the word** (P1, P2; `position-*`): no effect. Word-medial flaps score
+  0.607 and word-final ones 0.641, the opposite of what a lexical shortcut was
+  predicted to show.
+- **Word frequency** (F1, F2; `frequency-*`): with frequency held roughly constant the
+  score stays at 0.615, above chance and above MFCC, both effects. The most frequent
+  words are left out, because almost all of their flaps are /t/.
+
+### Follow-ups: exploratory, not registered
+
+Nothing here is called. Results are in `results/span-grid/` unless noted.
+
+- **Final checks** (`final-checks-*`): each test cell's layer chosen from its training
+  data alone, an MFCC baseline given the same audio as the encoders in time order
+  (0.536), and intervals over speakers and word types together. wav2vec2-base, HuBERT
+  and WavLM stay ahead of that baseline on all four spans, by 0.061 to 0.119, with
+  every interval above zero. Some of the smaller margins don't hold up: WavJEPA's
+  masked-context score, for one, no longer clears chance.
+- **The neighbouring words** (`neighbour-*`): the split holds out the flap's own word,
+  not the words around it. Given only which words those are, with no audio, a probe
+  scores 0.575 [0.536, 0.607]. Trained on the stops' neighbours and tested on the flaps
+  it scores 0.562 [0.501, 0.613]. **So part of the encoders' signal may be word
+  combinations, not the contrast.**
+- **data2vec audio base** (`data2vec-*`), a fifth encoder: 0.591 to 0.611, ahead of
+  WavJEPA by 0.036 to 0.064. It shares WavJEPA's kind of objective and the LibriSpeech
+  encoders' training data, so that kind of objective doesn't by itself explain
+  WavJEPA's low scores.
+- **Sound-alikes** (`sound-alikes-*`): /t/ against /d/ where the two words are
+  transcribed the same. Inconclusive: 0.589 [0.476, 0.751] for wav2vec2-base.
+- **/d/ F1** (`d-f1-*`) and **the words' corpus frequencies**
+  (`position-frequency-summary-*`), both counted after the fact.
+- **Communities across all layers**: below.
+
 ### Communities: exploratory, not registered
 
 Louvain communities over the sites, with no probe trained. Read these as
@@ -138,6 +217,10 @@ Aggregates: `kg/communities/representation/summary.json`,
   with Cramér's V 0.299 with /t/–/d/, below the vowel–following pair's own 0.536.
   Resampling by word, 5 of the 20 have a /d/ share whose interval excludes the
   24.3% base rate.
+- **Across every layer of four encoders** (`kg/communities/representation/layer-sweep.json`):
+  WavJEPA's communities follow the speaker through layer 6. The LibriSpeech encoders
+  drop the speaker by layer 5 and group by environment and word instead. The /t/–/d/
+  label is a small part of any encoder's grouping, at most 0.038.
 
 ## The app
 
@@ -147,7 +230,7 @@ each one, and a human judgement of that audio. Every answer carries its
 provenance: the run, the code commit, and the denominator it has to be read
 against. **The span grid and the communities have no tab of their own:** each
 shows as one summary figure, and their detail is reachable through **Ask the
-graph**.
+graph**. The designs and analyses after the span grid's first run are not in the app.
 
 The tabs follow the study's argument: the question, the result, why, the flaps
 themselves, whether the data holds, questions to the graph, then how it was
@@ -301,6 +384,22 @@ docker compose run --rm dev python scripts/extract_span_features.py
 .venv-app/bin/python scripts/score_span_grid.py
 ```
 
+Each later design has its own scripts, with the order and the exact command in the
+docstring. Extractions run in the container, and scoring in `.venv-app`. Where new
+probes are fitted, a `run_probes.py` subcommand does it in between. Unless a
+registration says otherwise, the results they write are in `results/span-grid/`.
+
+| Design | Extract | Score |
+|---|---|---|
+| HuBERT, WavLM | `extract_conv_encoders.py` | `score_conv_encoders.py` |
+| Context only | `extract_transfer_context.py` | `score_context.py` |
+| Transfer | `export_transfer_stops.py`, `extract_transfer_context.py` | `score_transfer.py` |
+| Cropped, masked | `extract_cropped.py` | `score_cropped.py`, `score_masked.py` |
+| Position, frequency | none, re-scores | `score_position.py`, `score_frequency.py` |
+| data2vec | `extract_conv_encoders.py --set data2vec` | `score_data2vec.py` |
+| Neighbouring words, sound-alikes | none | `measure_neighbour_*.py`, `measure_sound_alikes.py` |
+| Final checks | `extract_mfcc_excerpt.py`, `fit_inner_layers.py` | `score_final_checks.py` |
+
 ### The knowledge graph
 
 Full setup is in `kg/README.md`. Neo4j runs from `kg/compose.yaml`, and the API key
@@ -324,13 +423,21 @@ Build and push the image, pull it on the instance (Lambda / Vast / RunPod), popu
 - **The pooled design cannot settle width for the encoders.** Every span's frames
   had heard the whole excerpt, so pooling more of them changes which frames are
   read, not what was heard. For MFCC, whose frames are local, the span grid rules
-  site width out as the pilot's problem. For the encoders it stays open.
-- **The cropped design was not run.** It was deferred before any span was probed
-  (span grid §8). C2 and C3 are untested, and C4, C5 and C7 are read
-  for the pooled design only.
-- **Two encoders, one checkpoint each.** wav2vec2-base's lead is a result about
-  these two models. It cannot be attributed to the training objective. HuBERT and
-  WavLM were never run.
+  site width out as the pilot's problem. The cropped design is the test for the
+  encoders, and finds no effect of width.
+- **Cropping is a blunt test.** Normalization inside the encoders still runs over the
+  padded input, so a short crop reaches them at a different scale, by a median factor
+  of about 7 for the flap alone in the LibriSpeech encoders (`cropped-groupnorm-*`).
+  Masking the flap barely does this (about 1.1), and points the same way.
+- **No positive control was run:** no probe was trained and tested on clear stops.
+- **The neighbouring words are not held out.** The split holds out speakers and the
+  flap's own word form. The words around it can recur in training, and on their own
+  they predict the label above chance.
+- **One checkpoint per encoder.** WavJEPA differs from the LibriSpeech encoders in
+  both its training data and its design, so its low scores can't be pinned on either.
+- **The best layer is picked on the flaps it is scored on,** in every section but the
+  final checks, so those scores read slightly high. The cropped scores have no
+  independent-layer version.
 - **Mean pooling discards duration.** The mean of a span's frames doesn't depend on
   how many there were, so an encoder carries a stretch's length only if its frames
   encode it themselves.
@@ -358,16 +465,12 @@ Build and push the image, pull it on the instance (Lambda / Vast / RunPod), popu
 - **The app shows the pilot only,** and the two graph evaluations above are small
   course exercises.
 
-### Registered but not run, and proposed
+### Proposed, not run
 
-Nothing here has run and none of it is scheduled. The span grid is the registered
-stopping point, and the pilot's §5 forbids adjusting that study and rerunning it.
-
-- **Registered, deferred:** the span grid's cropped design. §3's specification and
-  §6's predictions stand, and a later run would be read against them as written.
-- **Proposed, each needing its own registration:** a lemma-disjoint split; a stronger
-  probe; HuBERT and WavLM, for a layer-wise comparison across training objectives;
-  ABX discrimination as a probe-free measure.
+None of it is scheduled, and each would need its own registration: a split that also
+holds out lemmas and neighbouring words; a stronger probe; WavJEPA pre-trained on
+speech; ABX discrimination as a probe-free measure. The pilot's §5 forbids adjusting
+that study and rerunning it.
 
 ## Layout
 
