@@ -4,8 +4,11 @@
 HOW TO RUN (in .venv-app; the corpus and the span grid's extraction mounted)
     .venv-app/bin/python scripts/count_position_frequency.py
 
-    Read-only. Prints aggregates and writes nothing. Loads the span grid's
-    sites through run_probes.SpanData and no prediction of any kind.
+    Prints the aggregates and writes them to
+    results/span-grid/position-frequency-summary-<today>.txt. Each group's most
+    common words are printed only, since the repository holds no Buckeye word
+    lists. Loads the span grid's sites through run_probes.SpanData and no
+    prediction of any kind.
 
 WHY THIS EXISTS
     The position re-score (span-grid §8, 2026-11-21; scripts/score_position.py)
@@ -29,6 +32,7 @@ from __future__ import annotations
 
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -37,6 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_probes as rp  # noqa: E402
 from count_flap_sites import DEFAULT_ROOT, read_words  # noqa: E402
 
+OUT_DIR = Path(__file__).resolve().parents[1] / "results" / "span-grid"
 GROUPS = ("initial", "medial", "final")
 TOP_N = 100
 
@@ -69,9 +74,17 @@ def main() -> int:
     if sum(map(len, by_group.values())) != len(g):
         raise SystemExit("position groups do not partition the grid's sites")
 
-    print("Corpus frequency of the words behind each position group's flaps")
-    print(f"corpus {DEFAULT_ROOT}: {sum(counts.values()):,} word tokens, "
-          f"{len(counts):,} types; {len(g):,} span-grid flap sites")
+    lines = []
+
+    def report(text: str) -> None:
+        """Print a line and keep it for the saved report."""
+        print(text)
+        lines.append(text)
+
+    report("Corpus frequency of the words behind each position group's flaps")
+    report("Counted after the fact, not registered. No audio and no predictions.")
+    report(f"corpus {DEFAULT_ROOT}: {sum(counts.values()):,} word tokens, "
+           f"{len(counts):,} types; {len(g):,} span-grid flap sites")
     for name in GROUPS:
         idxs = by_group[name]
         words = [inv.word[i] for i in idxs]
@@ -81,15 +94,20 @@ def main() -> int:
         per_type = np.array([counts[w] for w in types])
         top = np.array([rank[w] <= TOP_N for w in words])
         top10 = sum(n for _, n in types.most_common(10)) / len(words)
-        print(f"\n== word-{name}: {len(idxs):,} flaps, {len(types)} types, /d/ {is_d.mean():.1%}")
-        print(f"  corpus count per flap: median {int(np.median(per_site)):,}; "
-              f"per type: median {int(np.median(per_type)):,}")
-        print(f"  flaps in a top-{TOP_N} word: {top.mean():.1%}; "
-              f"the group's top 10 types hold {top10:.1%}")
+        report(f"\n== word-{name}: {len(idxs):,} flaps, {len(types)} types, /d/ {is_d.mean():.1%}")
+        report(f"  corpus count per flap: median {int(np.median(per_site)):,}; "
+               f"per type: median {int(np.median(per_type)):,}")
+        report(f"  flaps in a top-{TOP_N} word: {top.mean():.1%}; "
+               f"the group's top 10 types hold {top10:.1%}")
         for label, m in (("/t/", ~is_d), ("/d/", is_d)):
-            print(f"    {label}: median corpus count per flap {int(np.median(per_site[m])):,}, "
-                  f"in a top-{TOP_N} word {top[m].mean():.1%}")
+            report(f"    {label}: median corpus count per flap {int(np.median(per_site[m])):,}, "
+                   f"in a top-{TOP_N} word {top[m].mean():.1%}")
+        # Printed, never saved: Buckeye words stay out of the repository.
         print("  top types: " + ", ".join(f"{w} {n}" for w, n in types.most_common(10)))
+
+    out = OUT_DIR / f"position-frequency-summary-{date.today():%Y%m%d}.txt"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"\nwrote {out}")
     return 0
 
 

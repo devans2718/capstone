@@ -1,0 +1,21 @@
+Corpus frequency of the words behind each position group's flaps
+Counted after the fact, not registered. No audio and no predictions.
+corpus /data/corpora/buckeye: 283,660 word tokens, 9,555 types; 10,334 span-grid flap sites
+
+== word-initial: 919 flaps, 34 types, /d/ 20.0%
+  corpus count per flap: median 6,374; per type: median 73
+  flaps in a top-100 word: 91.3%; the group's top 10 types hold 96.0%
+    /t/: median corpus count per flap 6,374, in a top-100 word 98.5%
+    /d/: median corpus count per flap 1,612, in a top-100 word 62.5%
+
+== word-medial: 2,987 flaps, 630 types, /d/ 29.0%
+  corpus count per flap: median 34; per type: median 3
+  flaps in a top-100 word: 0.6%; the group's top 10 types hold 28.8%
+    /t/: median corpus count per flap 42, in a top-100 word 0.1%
+    /d/: median corpus count per flap 27, in a top-100 word 2.0%
+
+== word-final: 6,428 flaps, 387 types, /d/ 22.7%
+  corpus count per flap: median 1,101; per type: median 10
+  flaps in a top-100 word: 68.7%; the group's top 10 types hold 58.2%
+    /t/: median corpus count per flap 1,159, in a top-100 word 80.4%
+    /d/: median corpus count per flap 181, in a top-100 word 29.0%
