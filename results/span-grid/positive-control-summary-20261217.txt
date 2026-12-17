@@ -1,0 +1,122 @@
+Span grid — the positive control: /t/ vs /d/ trained and tested on clear stops (§8, 2026-12-17). Exploratory.
+2,034 stops (1,056 /t/, 978 /d/), 242 word types, `joint`, out-of-fold over 25 cells. Chance is 0.50.
+
+code commit       6b93e334dbbfcb5330bfb37b666aedd747e98a71
+features          extracted at 6b93e334dbbfcb5330bfb37b666aedd747e98a71; the full excerpt reproduces the stored features on every stop
+fits              35,800, 0 did not converge (none refit)
+
+The prediction: stops beat 0.659, each window on its own
+---------------------------------------------------------
+whole excerpt heard  best wavlm     0.759 [0.718, 0.795]  held; contrast read at all: yes
+stop alone heard     best mfcc      0.683 [0.648, 0.718]  held narrowly; contrast read at all: yes
+
+At the layers the flaps chose (95% word-type bootstrap interval)
+-----------------------------------------------------------------
+sites                window       subset rep       layer  bal. acc.            95% CI  rec t rec d  best on these scores
+stops                s            fit    duration      0      0.518  [0.467, 0.563]  0.388 0.648  0.518 (layer 0)
+stops                s            short  duration      0      0.506  [0.486, 0.533]  0.036 0.976  0.506 (layer 0)
+stops                whole_s      fit    wavjepa       3      0.663  [0.618, 0.702]  0.675 0.651  0.685 (layer 10)
+stops                whole_s      short  wavjepa       3      0.611  [0.565, 0.653]  0.633 0.590  0.650 (layer 10)
+stops                whole_s      fit    wav2vec2      9      0.703  [0.668, 0.733]  0.712 0.693  0.720 (layer 6)
+stops                whole_s      short  wav2vec2      9      0.656  [0.615, 0.696]  0.653 0.659  0.680 (layer 6)
+stops                whole_s      fit    hubert       11      0.705  [0.658, 0.745]  0.699 0.711  0.716 (layer 10)
+stops                whole_s      short  hubert       11      0.650  [0.599, 0.698]  0.633 0.667  0.664 (layer 12)
+stops                whole_s      fit    wavlm        12      0.759  [0.718, 0.795]  0.758 0.760  0.759 (layer 12)
+stops                whole_s      short  wavlm        12      0.715  [0.666, 0.762]  0.712 0.718  0.715 (layer 12)
+stops                whole_s      fit    mfcc          0      0.700  [0.656, 0.739]  0.691 0.709  0.700 (layer 0)
+stops                whole_s      short  mfcc          0      0.652  [0.600, 0.701]  0.591 0.712  0.652 (layer 0)
+stops                crop_s       fit    wavjepa       3      0.661  [0.626, 0.692]  0.652 0.671  0.678 (layer 0)
+stops                crop_s       short  wavjepa       3      0.600  [0.565, 0.637]  0.623 0.576  0.625 (layer 0)
+stops                crop_s       fit    wav2vec2      9      0.635  [0.605, 0.663]  0.626 0.644  0.649 (layer 0)
+stops                crop_s       short  wav2vec2      9      0.587  [0.555, 0.621]  0.593 0.581  0.608 (layer 0)
+stops                crop_s       fit    hubert       11      0.611  [0.581, 0.638]  0.601 0.621  0.658 (layer 3)
+stops                crop_s       short  hubert       11      0.539  [0.507, 0.570]  0.563 0.514  0.603 (layer 3)
+stops                crop_s       fit    wavlm        12      0.618  [0.591, 0.642]  0.628 0.607  0.662 (layer 0)
+stops                crop_s       short  wavlm        12      0.570  [0.536, 0.600]  0.614 0.525  0.614 (layer 0)
+stops                crop_s       fit    mfcc          0      0.683  [0.644, 0.718]  0.663 0.702  0.683 (layer 0)
+stops                crop_s       short  mfcc          0      0.632  [0.592, 0.672]  0.599 0.665  0.632 (layer 0)
+stops                pad_s        fit    wavjepa       3      0.666  [0.628, 0.699]  0.669 0.663  0.685 (layer 2)
+stops                pad_s        fit    wav2vec2      9      0.748  [0.707, 0.785]  0.752 0.744  0.748 (layer 9)
+stops                pad_s        fit    hubert       11      0.735  [0.685, 0.774]  0.719 0.751  0.735 (layer 11)
+stops                pad_s        fit    wavlm        12      0.756  [0.725, 0.788]  0.739 0.773  0.756 (layer 12)
+stops                pad_s        fit    mfcc          0      0.699  [0.655, 0.738]  0.691 0.708  0.699 (layer 0)
+stops                whole_vs     fit    wavjepa       4      0.640  [0.592, 0.685]  0.656 0.625  0.675 (layer 2)
+stops                whole_vs     fit    wav2vec2      9      0.717  [0.670, 0.760]  0.686 0.748  0.717 (layer 9)
+stops                whole_vs     fit    hubert        8      0.689  [0.641, 0.729]  0.668 0.710  0.710 (layer 10)
+stops                whole_vs     fit    wavlm        10      0.719  [0.686, 0.748]  0.707 0.730  0.726 (layer 11)
+stops                whole_vs     fit    mfcc          0      0.651  [0.588, 0.708]  0.660 0.642  0.651 (layer 0)
+stops                whole_sv     fit    wavjepa       4      0.645  [0.606, 0.683]  0.662 0.628  0.668 (layer 12)
+stops                whole_sv     fit    wav2vec2      9      0.695  [0.658, 0.728]  0.681 0.709  0.695 (layer 9)
+stops                whole_sv     fit    hubert       11      0.693  [0.646, 0.734]  0.703 0.684  0.693 (layer 11)
+stops                whole_sv     fit    wavlm        11      0.740  [0.705, 0.768]  0.725 0.755  0.740 (layer 11)
+stops                whole_sv     fit    mfcc          0      0.661  [0.618, 0.699]  0.652 0.671  0.661 (layer 0)
+stops                whole_vsv    fit    wavjepa       6      0.638  [0.601, 0.675]  0.638 0.637  0.658 (layer 12)
+stops                whole_vsv    fit    wav2vec2      9      0.698  [0.658, 0.734]  0.686 0.710  0.700 (layer 8)
+stops                whole_vsv    fit    hubert       10      0.687  [0.640, 0.730]  0.692 0.681  0.693 (layer 11)
+stops                whole_vsv    fit    wavlm        10      0.718  [0.683, 0.755]  0.715 0.722  0.731 (layer 11)
+stops                whole_vsv    fit    mfcc          0      0.605  [0.551, 0.662]  0.616 0.594  0.605 (layer 0)
+stops                whole_s_all  all    wavjepa       3      0.676  [0.618, 0.717]  0.712 0.640  0.708 (layer 2)
+stops                whole_s_all  all    wav2vec2      9      0.730  [0.688, 0.764]  0.753 0.707  0.737 (layer 6)
+stops                whole_s_all  all    hubert       11      0.728  [0.671, 0.772]  0.734 0.721  0.736 (layer 10)
+stops                whole_s_all  all    wavlm        12      0.770  [0.723, 0.808]  0.782 0.758  0.770 (layer 12)
+stops                whole_s_all  all    mfcc          0      0.719  [0.664, 0.762]  0.717 0.722  0.719 (layer 0)
+flaps, size-matched  whole_r      fit    wavjepa       3      0.528  [0.505, 0.552]  0.544 0.512  0.528 (layer 4); sd over draws 0.006
+flaps, size-matched  whole_r      fit    wav2vec2      9      0.584  [0.557, 0.611]  0.589 0.579  0.584 (layer 9); sd over draws 0.005
+flaps, size-matched  whole_r      fit    hubert       11      0.589  [0.559, 0.619]  0.599 0.579  0.589 (layer 11); sd over draws 0.005
+flaps, size-matched  whole_r      fit    wavlm        12      0.615  [0.586, 0.647]  0.606 0.624  0.621 (layer 11); sd over draws 0.009
+flaps, size-matched  whole_r      fit    mfcc          0      0.522  [0.476, 0.568]  0.525 0.519  0.522 (layer 0); sd over draws 0.004
+flaps, size-matched  crop_r       fit    wavjepa       3      0.516  [0.501, 0.532]  0.531 0.501  0.518 (layer 0); sd over draws 0.006
+flaps, size-matched  crop_r       fit    wav2vec2      9      0.509  [0.494, 0.525]  0.529 0.489  0.517 (layer 0); sd over draws 0.005
+flaps, size-matched  crop_r       fit    hubert       11      0.510  [0.495, 0.526]  0.522 0.498  0.519 (layer 7); sd over draws 0.004
+flaps, size-matched  crop_r       fit    wavlm        12      0.512  [0.497, 0.527]  0.524 0.499  0.518 (layer 0); sd over draws 0.006
+flaps, size-matched  crop_r       fit    mfcc          0      0.533  [0.499, 0.567]  0.532 0.534  0.533 (layer 0); sd over draws 0.007
+
+Comparisons, at the same layers
+-------------------------------
+stops - flaps                     best of five whole_s  - whole_r  +0.144  [+0.098, +0.183]
+stops - flaps                     wavjepa      whole_s  - whole_r  +0.136  [+0.095, +0.170]
+stops - flaps                     wav2vec2     whole_s  - whole_r  +0.118  [+0.080, +0.150]
+stops - flaps                     hubert       whole_s  - whole_r  +0.116  [+0.072, +0.153]
+stops - flaps                     wavlm        whole_s  - whole_r  +0.144  [+0.098, +0.183]
+stops - flaps                     mfcc         whole_s  - whole_r  +0.178  [+0.139, +0.213]
+stops - flaps                     best of five crop_s   - crop_r   +0.150  [+0.118, +0.182]
+stops - flaps                     wavjepa      crop_s   - crop_r   +0.145  [+0.113, +0.175]
+stops - flaps                     wav2vec2     crop_s   - crop_r   +0.126  [+0.098, +0.153]
+stops - flaps                     hubert       crop_s   - crop_r   +0.101  [+0.073, +0.128]
+stops - flaps                     wavlm        crop_s   - crop_r   +0.106  [+0.080, +0.129]
+stops - flaps                     mfcc         crop_s   - crop_r   +0.150  [+0.117, +0.182]
+whole - crop                      wavjepa      whole_s  - crop_s   +0.002  [-0.034, +0.034]
+whole - crop                      wav2vec2     whole_s  - crop_s   +0.068  [+0.038, +0.095]
+whole - crop                      hubert       whole_s  - crop_s   +0.094  [+0.055, +0.125]
+whole - crop                      wavlm        whole_s  - crop_s   +0.141  [+0.103, +0.175]
+whole - crop                      mfcc         whole_s  - crop_s   +0.017  [-0.014, +0.042]
+padded - whole                    wavjepa      pad_s    - whole_s  +0.002  [-0.012, +0.020]
+padded - whole                    wav2vec2     pad_s    - whole_s  +0.045  [+0.017, +0.074]
+padded - whole                    hubert       pad_s    - whole_s  +0.030  [+0.005, +0.051]
+padded - whole                    wavlm        pad_s    - whole_s  -0.003  [-0.028, +0.023]
+padded - whole                    mfcc         pad_s    - whole_s  -0.001  [-0.002, +0.000]
+whole - crop, flaps size-matched  wavjepa      whole_r  - crop_r   +0.011  [-0.005, +0.027]
+whole - crop, flaps size-matched  wav2vec2     whole_r  - crop_r   +0.075  [+0.054, +0.095]
+whole - crop, flaps size-matched  hubert       whole_r  - crop_r   +0.079  [+0.055, +0.102]
+whole - crop, flaps size-matched  wavlm        whole_r  - crop_r   +0.103  [+0.081, +0.127]
+whole - crop, flaps size-matched  mfcc         whole_r  - crop_r   -0.011  [-0.032, +0.012]
+
+How much the input changes the speech's scale at the first GroupNorm (median factor, 95th percentile)
+    wavjepa   crop_s  fit    1.39 (2.05)   flaps 1.29 (1.88)
+    wavjepa   crop_s  short  1.36 (2.02)   flaps 1.29 (1.88)
+    wavjepa   pad_s   fit    1.00 (1.01)   flaps 1.00 (1.01)
+    wavjepa   pad_s   short  1.00 (1.01)   flaps 1.00 (1.01)
+    wav2vec2  crop_s  fit    7.35 (20.08)   flaps 6.85 (16.48)
+    wav2vec2  crop_s  short  7.36 (20.92)   flaps 6.85 (16.48)
+    wav2vec2  pad_s   fit    1.10 (1.12)   flaps 1.12 (1.13)
+    wav2vec2  pad_s   short  1.11 (1.13)   flaps 1.12 (1.13)
+    hubert    crop_s  fit    7.81 (22.12)   flaps 7.16 (18.00)
+    hubert    crop_s  short  7.87 (22.86)   flaps 7.16 (18.00)
+    hubert    pad_s   fit    1.10 (1.12)   flaps 1.12 (1.13)
+    hubert    pad_s   short  1.11 (1.13)   flaps 1.12 (1.13)
+    wavlm     crop_s  fit    7.85 (22.27)   flaps 7.17 (17.97)
+    wavlm     crop_s  short  7.90 (23.09)   flaps 7.17 (17.97)
+    wavlm     pad_s   fit    1.10 (1.12)   flaps 1.12 (1.13)
+    wavlm     pad_s   short  1.11 (1.13)   flaps 1.12 (1.13)
+
+short: the 982 stops of at most 40 ms (531 /t/, 451 /d/), re-scored, not refit.

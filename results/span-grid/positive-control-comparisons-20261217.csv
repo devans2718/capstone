@@ -1,0 +1,28 @@
+comparison,representation,a,b,gap,ci_lo,ci_hi
+stops - flaps,best of five,whole_s,whole_r,0.143648,0.098393,0.183413
+stops - flaps,wavjepa,whole_s,whole_r,0.135595,0.095143,0.170041
+stops - flaps,wav2vec2,whole_s,whole_r,0.118260,0.079777,0.150120
+stops - flaps,hubert,whole_s,whole_r,0.115861,0.072197,0.152860
+stops - flaps,wavlm,whole_s,whole_r,0.143648,0.098320,0.183426
+stops - flaps,mfcc,whole_s,whole_r,0.177955,0.138922,0.212622
+stops - flaps,best of five,crop_s,crop_r,0.149590,0.118286,0.181882
+stops - flaps,wavjepa,crop_s,crop_r,0.144956,0.113302,0.174637
+stops - flaps,wav2vec2,crop_s,crop_r,0.126014,0.097579,0.153194
+stops - flaps,hubert,crop_s,crop_r,0.100886,0.073136,0.128291
+stops - flaps,wavlm,crop_s,crop_r,0.105828,0.080079,0.128705
+stops - flaps,mfcc,crop_s,crop_r,0.149590,0.116727,0.182425
+whole - crop,wavjepa,whole_s,crop_s,0.002123,-0.033998,0.033629
+whole - crop,wav2vec2,whole_s,crop_s,0.067627,0.037671,0.094668
+whole - crop,hubert,whole_s,crop_s,0.093759,0.055242,0.125024
+whole - crop,wavlm,whole_s,crop_s,0.141043,0.103214,0.175078
+whole - crop,mfcc,whole_s,crop_s,0.017272,-0.013591,0.042215
+padded - whole,wavjepa,pad_s,whole_s,0.002309,-0.012283,0.020022
+padded - whole,wav2vec2,pad_s,whole_s,0.045449,0.017477,0.074196
+padded - whole,hubert,pad_s,whole_s,0.029882,0.005382,0.051128
+padded - whole,wavlm,pad_s,whole_s,-0.002823,-0.027627,0.022604
+padded - whole,mfcc,pad_s,whole_s,-0.000511,-0.001589,0.000000
+"whole - crop, flaps size-matched",wavjepa,whole_r,crop_r,0.011485,-0.004894,0.026921
+"whole - crop, flaps size-matched",wav2vec2,whole_r,crop_r,0.075381,0.053802,0.095420
+"whole - crop, flaps size-matched",hubert,whole_r,crop_r,0.078784,0.055413,0.101865
+"whole - crop, flaps size-matched",wavlm,whole_r,crop_r,0.103224,0.081026,0.126650
+"whole - crop, flaps size-matched",mfcc,whole_r,crop_r,-0.011093,-0.032436,0.011628

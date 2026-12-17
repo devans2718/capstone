@@ -1167,4 +1167,8 @@ Scripts: `extract_cropped_stops.py`, `fit_positive_control.py` and
 through the cropping path has to reproduce the stored stop features bit for
 bit on every stop.
 
+**Correction, 2026-12-17, after scoring.** The 2,034 stops have 242 word types,
+not 249. 249 counts raw word forms; the folds and the bootstrap put a
+contraction with its host word. The design and the scores are unaffected.
+
 ---
