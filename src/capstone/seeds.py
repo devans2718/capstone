@@ -26,6 +26,10 @@ SYNTHETIC = 20260919
 # so not in REGISTERED, which is the probe run's manifest.
 AUDIT = 20260930
 
+# The positive control's flap training sets, cut to the stop probes' size
+# (span-grid §8, 2026-12-17). Keyed on (seed, draw, cell); not in REGISTERED.
+SIZE_MATCH = 20261217
+
 REGISTERED = {
     "folds": FOLDS,
     "subsample": SUBSAMPLE,

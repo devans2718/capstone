@@ -176,6 +176,20 @@ called.
 
 Nothing here is called. Results are in `results/span-grid/` unless noted.
 
+- **A positive control** (`positive-control-*`): the same probe trained and tested on
+  2,034 clear stops, with its design and the author's prediction written before any
+  score. Best of the five representations, against flap probes cut to the same
+  training size:
+
+  | Encoder hears | Clear stops | Flaps, size-matched |
+  |---|---|---|
+  | Whole excerpt | 0.759 [0.718, 0.795] (WavLM) | 0.615 [0.586, 0.647] (WavLM) |
+  | The sound alone | 0.683 [0.648, 0.718] (MFCC) | 0.533 [0.499, 0.567] (MFCC) |
+
+  **So cropping and a small training set don't by themselves push a score to 0.53.**
+  The prediction, that stops would beat the flaps' best score of 0.659, held with the
+  whole excerpt and held narrowly for the stop alone. On the stops too, the LibriSpeech
+  encoders score 0.068 to 0.141 lower cropped than with the whole excerpt.
 - **Final checks** (`final-checks-*`): each test cell's layer chosen from its training
   data alone, an MFCC baseline given the same audio as the encoders in time order
   (0.536), and intervals over speakers and word types together. wav2vec2-base, HuBERT
@@ -429,7 +443,11 @@ Build and push the image, pull it on the instance (Lambda / Vast / RunPod), popu
   padded input, so a short crop reaches them at a different scale, by a median factor
   of about 7 for the flap alone in the LibriSpeech encoders (`cropped-groupnorm-*`).
   Masking the flap barely does this (about 1.1), and points the same way.
-- **No positive control was run:** no probe was trained and tested on clear stops.
+- **The positive control doesn't clear cropping completely.** Clear stops are read well
+  above chance when cropped the same way, but they are longer than flaps (median 40 ms
+  against 27 ms; on those of at most 40 ms the best cropped score is 0.632). The
+  LibriSpeech encoders lose from cropping there too, so it may still account for part of
+  the flaps' drop.
 - **The neighbouring words are not held out.** The split holds out speakers and the
   flap's own word form. The words around it can recur in training, and on their own
   they predict the label above chance.

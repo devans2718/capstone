@@ -1,0 +1,25 @@
+{
+  "checkpoint_revision": "6be4a50",
+  "code_commit": "6b93e334dbbfcb5330bfb37b666aedd747e98a71",
+  "context_ms": 200.0,
+  "encoders": [
+    "wavjepa",
+    "wav2vec2",
+    "hubert",
+    "wavlm",
+    "mfcc"
+  ],
+  "inventory_hash": "b378c303ca908f291da1720ec2ba11fa9a7dd1b07f8c63e6451de1d835e51162",
+  "n_sites_scored": 2034,
+  "run_id": "positive-control-20261217",
+  "seeds": {
+    "bootstrap": 20260928,
+    "control": 20260927,
+    "control_null": 20260929,
+    "folds": 20260926,
+    "size_match": 20261217,
+    "subsample": 20260926
+  },
+  "split_scheme": "capstone.splits, `joint` (span grid \u00a78, 2026-12-17): the pilot's 5x5 grid; 2,034 stops take the folds of their speaker and word type; trained and tested on stops, out-of-fold over 25 cells. The flap probes' training sets are cut to the stop probes' /t/ and /d/ counts per cell, 10 draws.",
+  "synthetic": false
+}

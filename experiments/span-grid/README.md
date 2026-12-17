@@ -1074,3 +1074,101 @@ fits no probe; no cropped or masked score has been computed.
 - **L** came out at 8,542 samples, 533.875 ms, matching §3's 533.9.
 
 ---
+
+**2026-12-17 — A positive control: the same probe, trained and tested on
+clear stops. Exploratory; written before any of its scores.** Planned on
+2026-12-16, after every flap result was known. The cropped flap scores about
+0.53. That could mean the flap alone carries almost no cue, or that cropping
+spoils the input, or that the probe needs more than a flap gives it. A
+consonant whose /t/ or /d/ is plainly pronounced, cropped the same way, helps
+tell these apart.
+
+**Sites.** The transfer probe's 0.40 set (§8, 2026-11-21): stops that
+Buckeye's transcribers labelled [t] or [d] in positions that usually flap.
+2,246 are usable.
+
+- **Length.** The inputs keep the flaps' L of 8,542 samples, so a stop fits if
+  it is at most 133.9 ms, the length of the longest flap. 2,034 fit: 1,056 /t/
+  and 978 /d/, 249 word types, 40 speakers. The 212 dropped are 179 /t/ and
+  33 /d/, so the longest /t/s are missing, which if anything makes the control
+  harder. Every window uses the same 2,034. The whole-excerpt score is also
+  given on all 2,246.
+- **They are longer than flaps:** median 42 ms over the 2,246, against 27 ms.
+  A cropped stop gives the encoder more real speech and should distort it
+  less, so the control is easier in this way. The GroupNorm measure is
+  reported beside the flaps', and the same predictions are re-scored on the
+  982 stops of at most 40 ms (531 /t/, 451 /d/), a length 93% of the flaps
+  fall under.
+- **They may not all be clear.** They come from casual speech, in places where
+  a flap was likely, and were labelled by ear by transcribers who knew the
+  word. So the score is not a ceiling for carefully spoken stops, and the
+  label is not proof that the cue is in the stop alone.
+
+**Windows.** The whole excerpt heard and the stop's frames read (stored
+features), and the stop alone heard, by §3's cropping. Also reported: the
+padding-only control, the three wider spans with the whole excerpt heard, and
+a probe given only the stop's duration.
+
+**Split and probe.** §5's probe and the joint 5 × 5 folds: no stop is scored
+by a probe that trained on its speaker or its word type. WavJEPA, wav2vec 2.0,
+HuBERT, WavLM and MFCC. No control task is run.
+
+**Flaps at the same training size.** A stop probe trains on 1,144 to 1,441
+stops, a flap probe on about 6,600 flaps. So the flap probe is refit with each
+cell's training set cut to the stop probe's number of /t/ and of /d/, whole
+excerpt and cropped, over 10 random draws (seed 20261217), and tested on all
+10,334 flaps. The flaps' training sets still hold more word types; that is not
+matched.
+
+**Layers come from the flaps, not from these scores.** Each encoder is read at
+its best span-grid layer on ɾ: WavJEPA 3, wav2vec 2.0 9, HuBERT 11, WavLM 12.
+The same layer serves every window. The cropped flaps' own best layers are not
+used: those scores are so near chance that their best layer is close to
+arbitrary. The best layer on the stops is reported too, and flatters itself.
+
+**The bar.** 0.659 [0.618, 0.699], the best flap score in the span grid (WavLM,
+ɾV, whole excerpt heard). It comes from about five times the training data. The
+best of the five representations is judged against it, re-selected in every
+resample, for the whole excerpt and the stop alone separately:
+
+- *held:* the score and its 95% lower bound are above 0.659
+- *held narrowly:* the score is, the lower bound is not
+- *did not hold:* the score is not
+
+The padding-only control on the flaps reached 0.673 (WavLM), which is a check
+and not a result, so it is not the bar. Whether the stops pass it will be said.
+
+"Reads the contrast" means §6's numbers against chance: at least 0.05 above
+0.5, with the lower bound above 0.5.
+
+**What each outcome would mean.**
+
+| Stop alone | Reading |
+|---|---|
+| Reads the contrast, and beats the size-matched cropped flaps (interval above zero) | Cropping and a small training set don't by themselves push a score to 0.53. The low cropped-flap score says something about the flap, with the caveat that flaps are shorter |
+| Reads the contrast, but doesn't clearly beat those flaps | Inconclusive |
+| Doesn't read it, though the whole excerpt does | The control fails: the cropped flap can't separate "no cue" from "spoiled by cropping" |
+| Neither window reads it | This setup, at this training size, can't read even a pronounced contrast, and the flap scores say less than they seem to |
+
+A high score with the whole excerpt only says the contrast can be read from
+the stop and what surrounds it. The masked-flap result (§8, 2026-11-26) does
+not depend on any of this.
+
+**The author's prediction** (2026-12-16): "it should be able to tell way
+better than with flaps, and while widening the window might boost accuracy a
+bit, i think just-stop windows will be relatively well-discernible." His
+standard: "my standard will be to beat whatever best result we had here." His
+reason: "if humans could discern flap from t/d to transcribe it as t or d, the
+ssl will do much better yes. but we have to see!"
+
+Scripts: `extract_cropped_stops.py`, `fit_positive_control.py` and
+`score_positive_control.py`, which scores once and writes aggregates only to
+`results/span-grid/positive-control-*`. Before scoring, the whole excerpt
+through the cropping path has to reproduce the stored stop features bit for
+bit on every stop.
+
+**Correction, 2026-12-17, after scoring.** The 2,034 stops have 242 word types,
+not 249. 249 counts raw word forms; the folds and the bootstrap put a
+contraction with its host word. The design and the scores are unaffected.
+
+---
